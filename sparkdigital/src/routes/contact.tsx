@@ -1,0 +1,197 @@
+import { useMutation } from "@tanstack/react-query";
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { NewsletterForm } from "~/components/newsletter-form";
+import { Button } from "~/components/ui/button";
+import { Input } from "~/components/ui/input";
+import { Label } from "~/components/ui/label";
+import { MainLayout } from "~/components/layout/main-layout";
+import { buildSeo } from "~/lib/seo";
+
+type ContactForm = {
+  name: string;
+  email: string;
+  company: string;
+  message: string;
+  newsletter: boolean;
+};
+
+export const Route = createFileRoute("/contact")({
+  head: () =>
+    buildSeo({
+      title: "Contact SparkDigital",
+      description:
+        "Book a clarity call or reach out about AI-driven marketing. Expect a response within one business day.",
+      path: "/contact",
+    }),
+  component: ContactPage,
+});
+
+function ContactPage() {
+  const [form, setForm] = useState<ContactForm>({
+    name: "",
+    email: "",
+    company: "",
+    message: "",
+    newsletter: true,
+  });
+
+  const { mutateAsync, isPending, isSuccess, error } = useMutation({
+    mutationFn: async (payload: ContactForm) => {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body?.error ?? "Something went wrong");
+      }
+      return res.json();
+    },
+  });
+
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    await mutateAsync(form);
+  };
+
+  return (
+    <MainLayout>
+      <div className="mx-auto flex max-w-5xl flex-col gap-10">
+        <header className="space-y-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-primary">
+            Contact
+          </p>
+          <h1 className="text-4xl font-semibold leading-tight">Let’s map your next 90 days.</h1>
+          <p className="text-lg text-muted-foreground">
+            We respond within one business day with a proposed clarity sprint and the first three experiments
+            we’d run.
+          </p>
+        </header>
+
+        <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
+          <form
+            onSubmit={submit}
+            className="rounded-2xl border border-border/60 bg-card/70 p-6 shadow-sm space-y-4"
+          >
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field
+                label="Name"
+                id="name"
+                value={form.name}
+                onChange={(v) => setForm((s) => ({ ...s, name: v }))}
+                required
+                disabled={isPending}
+              />
+              <Field
+                label="Work email"
+                id="email"
+                type="email"
+                value={form.email}
+                onChange={(v) => setForm((s) => ({ ...s, email: v }))}
+                required
+                disabled={isPending}
+              />
+            </div>
+            <Field
+              label="Company"
+              id="company"
+              value={form.company}
+              onChange={(v) => setForm((s) => ({ ...s, company: v }))}
+              disabled={isPending}
+            />
+            <div className="grid gap-2">
+              <Label htmlFor="message">What should we know?</Label>
+              <textarea
+                id="message"
+                required
+                minLength={20}
+                className="min-h-[140px] rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm outline-none ring-offset-background placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                value={form.message}
+                onChange={(e) => setForm((s) => ({ ...s, message: e.target.value }))}
+                disabled={isPending}
+                placeholder="Timeline, goals, current challenges…"
+              />
+            </div>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={form.newsletter}
+                onChange={(e) => setForm((s) => ({ ...s, newsletter: e.target.checked }))}
+                disabled={isPending}
+              />
+              Keep me updated with SparkDigital insights.
+            </label>
+            <Button type="submit" size="lg" disabled={isPending} className="w-full sm:w-auto">
+              {isPending ? "Sending..." : "Send message"}
+            </Button>
+            {isSuccess && (
+              <p className="text-sm text-green-600">Thanks — we’ll reply within one business day.</p>
+            )}
+            {error && <p className="text-sm text-red-600">{error.message}</p>}
+          </form>
+
+          <aside className="rounded-2xl border border-border/60 bg-card/70 p-6 shadow-sm space-y-4 text-sm text-muted-foreground">
+            <p className="text-lg font-semibold text-foreground">What to expect</p>
+            <ul className="space-y-2">
+              <li>Response within one business day.</li>
+              <li>Lightweight data request to baseline performance.</li>
+              <li>Three recommended experiments with projected impact.</li>
+            </ul>
+            <div className="rounded-xl border border-border/60 bg-background/80 p-4">
+              <p className="text-foreground font-semibold">Prefer email?</p>
+              <a
+                className="text-primary underline"
+                href="mailto:hello@sparkdigital.ai?subject=Clarity%20sprint%20request"
+              >
+                hello@sparkdigital.ai
+              </a>
+            </div>
+
+            <div className="space-y-2 pt-2">
+              <p className="text-foreground font-semibold">Stay in the loop</p>
+              <p className="text-xs text-muted-foreground">
+                Monthly signals on creative rotation, attribution resilience, and growth experiments.
+              </p>
+              <NewsletterForm />
+            </div>
+          </aside>
+        </div>
+      </div>
+    </MainLayout>
+  );
+}
+
+function Field({
+  id,
+  label,
+  value,
+  onChange,
+  required,
+  disabled,
+  type = "text",
+}: {
+  readonly id: string;
+  readonly label: string;
+  readonly value: string;
+  readonly onChange: (value: string) => void;
+  readonly required?: boolean;
+  readonly disabled?: boolean;
+  readonly type?: string;
+}) {
+  return (
+    <div className="grid gap-2">
+      <Label htmlFor={id}>{label}</Label>
+      <Input
+        id={id}
+        name={id}
+        type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        required={required}
+        disabled={disabled}
+      />
+    </div>
+  );
+}
