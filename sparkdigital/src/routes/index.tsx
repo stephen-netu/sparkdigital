@@ -5,6 +5,7 @@ import { ArrowRight, Sparkles, Wand2 } from "lucide-react";
 import { MainLayout } from "~/components/layout/main-layout";
 import { Button } from "~/components/ui/button";
 import { buildSeo } from "~/lib/seo";
+import { LazyImage } from "~/lib/lazy-loading";
 import {
   differentiators,
   metrics,

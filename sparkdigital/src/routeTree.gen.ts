@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as HealthRouteImport } from './routes/health'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as authenticatedRouteRouteImport } from './routes/(authenticated)/route'
@@ -19,14 +20,14 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as SitemapXmlRouteImport } from './routes/sitemap.xml'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as ApiNewsletterRouteImport } from './routes/api/newsletter'
+import { Route as ApiMetricsRouteImport } from './routes/api/metrics'
+import { Route as ApiContactRouteImport } from './routes/api/contact'
 import { Route as authPagesSignupRouteImport } from './routes/(auth-pages)/signup'
 import { Route as authPagesLoginRouteImport } from './routes/(auth-pages)/login'
 import { Route as authenticatedDashboardRouteRouteImport } from './routes/(authenticated)/dashboard/route'
 import { Route as authenticatedDashboardIndexRouteImport } from './routes/(authenticated)/dashboard/index'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
-import { Route as ApiContactRouteImport } from './routes/api/contact'
-import { Route as ApiNewsletterRouteImport } from './routes/api/newsletter'
-import { Route as ApiMetricsRouteImport } from './routes/api/metrics'
 
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
@@ -36,6 +37,11 @@ const ServicesRoute = ServicesRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HealthRoute = HealthRouteImport.update({
+  id: '/health',
+  path: '/health',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -76,6 +82,21 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiNewsletterRoute = ApiNewsletterRouteImport.update({
+  id: '/api/newsletter',
+  path: '/api/newsletter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMetricsRoute = ApiMetricsRouteImport.update({
+  id: '/api/metrics',
+  path: '/api/metrics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiContactRoute = ApiContactRouteImport.update({
+  id: '/api/contact',
+  path: '/api/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const authPagesSignupRoute = authPagesSignupRouteImport.update({
   id: '/signup',
   path: '/signup',
@@ -103,55 +124,42 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiContactRoute = ApiContactRouteImport.update({
-  id: '/api/contact',
-  path: '/api/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiNewsletterRoute = ApiNewsletterRouteImport.update({
-  id: '/api/newsletter',
-  path: '/api/newsletter',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiMetricsRoute = ApiMetricsRouteImport.update({
-  id: '/api/metrics',
-  path: '/api/metrics',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/health': typeof HealthRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/dashboard': typeof authenticatedDashboardRouteRouteWithChildren
   '/login': typeof authPagesLoginRoute
   '/signup': typeof authPagesSignupRoute
+  '/api/contact': typeof ApiContactRoute
+  '/api/metrics': typeof ApiMetricsRoute
+  '/api/newsletter': typeof ApiNewsletterRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/sitemap/xml': typeof SitemapXmlRoute
   '/blog': typeof BlogIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/contact': typeof ApiContactRoute
-  '/api/newsletter': typeof ApiNewsletterRoute
-  '/api/metrics': typeof ApiMetricsRoute
   '/dashboard/': typeof authenticatedDashboardIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/health': typeof HealthRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/login': typeof authPagesLoginRoute
   '/signup': typeof authPagesSignupRoute
+  '/api/contact': typeof ApiContactRoute
+  '/api/metrics': typeof ApiMetricsRoute
+  '/api/newsletter': typeof ApiNewsletterRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/sitemap/xml': typeof SitemapXmlRoute
   '/blog': typeof BlogIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/contact': typeof ApiContactRoute
-  '/api/newsletter': typeof ApiNewsletterRoute
-  '/api/metrics': typeof ApiMetricsRoute
   '/dashboard': typeof authenticatedDashboardIndexRoute
 }
 export interface FileRoutesById {
@@ -161,18 +169,19 @@ export interface FileRoutesById {
   '/(authenticated)': typeof authenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/health': typeof HealthRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/(authenticated)/dashboard': typeof authenticatedDashboardRouteRouteWithChildren
   '/(auth-pages)/login': typeof authPagesLoginRoute
   '/(auth-pages)/signup': typeof authPagesSignupRoute
+  '/api/contact': typeof ApiContactRoute
+  '/api/metrics': typeof ApiMetricsRoute
+  '/api/newsletter': typeof ApiNewsletterRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/sitemap/xml': typeof SitemapXmlRoute
   '/blog/': typeof BlogIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/api/contact': typeof ApiContactRoute
-  '/api/newsletter': typeof ApiNewsletterRoute
-  '/api/metrics': typeof ApiMetricsRoute
   '/(authenticated)/dashboard/': typeof authenticatedDashboardIndexRoute
 }
 export interface FileRouteTypes {
@@ -181,35 +190,37 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/health'
     | '/privacy'
     | '/services'
     | '/dashboard'
     | '/login'
     | '/signup'
+    | '/api/contact'
+    | '/api/metrics'
+    | '/api/newsletter'
     | '/blog/$slug'
     | '/sitemap/xml'
     | '/blog'
     | '/api/auth/$'
-    | '/api/contact'
-    | '/api/newsletter'
-    | '/api/metrics'
     | '/dashboard/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/contact'
+    | '/health'
     | '/privacy'
     | '/services'
     | '/login'
     | '/signup'
+    | '/api/contact'
+    | '/api/metrics'
+    | '/api/newsletter'
     | '/blog/$slug'
     | '/sitemap/xml'
     | '/blog'
     | '/api/auth/$'
-    | '/api/contact'
-    | '/api/newsletter'
-    | '/api/metrics'
     | '/dashboard'
   id:
     | '__root__'
@@ -218,18 +229,19 @@ export interface FileRouteTypes {
     | '/(authenticated)'
     | '/about'
     | '/contact'
+    | '/health'
     | '/privacy'
     | '/services'
     | '/(authenticated)/dashboard'
     | '/(auth-pages)/login'
     | '/(auth-pages)/signup'
+    | '/api/contact'
+    | '/api/metrics'
+    | '/api/newsletter'
     | '/blog/$slug'
     | '/sitemap/xml'
     | '/blog/'
     | '/api/auth/$'
-    | '/api/contact'
-    | '/api/newsletter'
-    | '/api/metrics'
     | '/(authenticated)/dashboard/'
   fileRoutesById: FileRoutesById
 }
@@ -239,15 +251,16 @@ export interface RootRouteChildren {
   authenticatedRouteRoute: typeof authenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
+  HealthRoute: typeof HealthRoute
   PrivacyRoute: typeof PrivacyRoute
   ServicesRoute: typeof ServicesRoute
+  ApiContactRoute: typeof ApiContactRoute
+  ApiMetricsRoute: typeof ApiMetricsRoute
+  ApiNewsletterRoute: typeof ApiNewsletterRoute
   BlogSlugRoute: typeof BlogSlugRoute
   SitemapXmlRoute: typeof SitemapXmlRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
-  ApiContactRoute: typeof ApiContactRoute
-  ApiNewsletterRoute: typeof ApiNewsletterRoute
-  ApiMetricsRoute: typeof ApiMetricsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -264,6 +277,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/health': {
+      id: '/health'
+      path: '/health'
+      fullPath: '/health'
+      preLoaderRoute: typeof HealthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -322,6 +342,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/newsletter': {
+      id: '/api/newsletter'
+      path: '/api/newsletter'
+      fullPath: '/api/newsletter'
+      preLoaderRoute: typeof ApiNewsletterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/metrics': {
+      id: '/api/metrics'
+      path: '/api/metrics'
+      fullPath: '/api/metrics'
+      preLoaderRoute: typeof ApiMetricsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/contact': {
+      id: '/api/contact'
+      path: '/api/contact'
+      fullPath: '/api/contact'
+      preLoaderRoute: typeof ApiContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/(auth-pages)/signup': {
       id: '/(auth-pages)/signup'
       path: '/signup'
@@ -355,27 +396,6 @@ declare module '@tanstack/react-router' {
       path: '/api/auth/$'
       fullPath: '/api/auth/$'
       preLoaderRoute: typeof ApiAuthSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/contact': {
-      id: '/api/contact'
-      path: '/api/contact'
-      fullPath: '/api/contact'
-      preLoaderRoute: typeof ApiContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/newsletter': {
-      id: '/api/newsletter'
-      path: '/api/newsletter'
-      fullPath: '/api/newsletter'
-      preLoaderRoute: typeof ApiNewsletterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/metrics': {
-      id: '/api/metrics'
-      path: '/api/metrics'
-      fullPath: '/api/metrics'
-      preLoaderRoute: typeof ApiMetricsRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -427,8 +447,12 @@ const rootRouteChildren: RootRouteChildren = {
   authenticatedRouteRoute: authenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
+  HealthRoute: HealthRoute,
   PrivacyRoute: PrivacyRoute,
   ServicesRoute: ServicesRoute,
+  ApiContactRoute: ApiContactRoute,
+  ApiMetricsRoute: ApiMetricsRoute,
+  ApiNewsletterRoute: ApiNewsletterRoute,
   BlogSlugRoute: BlogSlugRoute,
   SitemapXmlRoute: SitemapXmlRoute,
   BlogIndexRoute: BlogIndexRoute,

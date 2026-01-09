@@ -7,6 +7,25 @@ import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
 import { MainLayout } from "~/components/layout/main-layout";
 import { buildSeo } from "~/lib/seo";
+import { generateId, getFormAriaAttributes, useAnnouncer } from "~/lib/accessibility";
+import { getResponsiveContainer, getResponsiveGrid, mobilePatterns, useResponsive } from "~/lib/responsive";
+import { createLazyComponent, ContentSkeleton } from "~/lib/lazy-loading";
+
+// Lazy load the AI Insight Demo component
+const LazyAIInsightDemo = createLazyComponent(
+  () => import("~/components/ai-insight-demo").then(m => ({ default: m.AIInsightDemo })),
+  () => (
+    <div className="rounded-2xl border border-border/60 bg-card/70 p-6 shadow-sm">
+      <div className="space-y-4">
+        <div className="space-y-2">
+          <div className="h-6 w-64 bg-muted rounded animate-pulse" />
+          <div className="h-4 w-96 bg-muted rounded animate-pulse" />
+        </div>
+        <ContentSkeleton lines={4} />
+      </div>
+    </div>
+  )
+);
 
 type ContactForm = {
   name: string;
@@ -36,6 +55,9 @@ function ContactPage() {
     newsletter: true,
   });
 
+  const { announce, AnnouncerComponent } = useAnnouncer();
+  const { isMobile } = useResponsive();
+
   const { mutateAsync, isPending, isSuccess, error } = useMutation({
     mutationFn: async (payload: ContactForm) => {
       const res = await fetch("/api/contact", {
@@ -49,6 +71,12 @@ function ContactPage() {
       }
       return res.json();
     },
+    onSuccess: () => {
+      announce("Message sent successfully. We'll reply within one business day.", "polite");
+    },
+    onError: (error) => {
+      announce(`Error sending message: ${error.message}`, "assertive");
+    },
   });
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -58,7 +86,11 @@ function ContactPage() {
 
   return (
     <MainLayout>
-      <div className="mx-auto flex max-w-5xl flex-col gap-10">
+      <AnnouncerComponent />
+      <div className={cn(
+        getResponsiveContainer('lg'),
+        "flex flex-col gap-8 sm:gap-10"
+      )}>
         <header className="space-y-3">
           <p className="text-xs font-semibold uppercase tracking-[0.1em] text-primary">
             Contact
@@ -74,6 +106,8 @@ function ContactPage() {
           <form
             onSubmit={submit}
             className="rounded-2xl border border-border/60 bg-card/70 p-6 shadow-sm space-y-4"
+            noValidate
+            aria-label="Contact form"
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <Field
@@ -83,6 +117,7 @@ function ContactPage() {
                 onChange={(v) => setForm((s) => ({ ...s, name: v }))}
                 required
                 disabled={isPending}
+                error={error && !form.name ? "Name is required" : undefined}
               />
               <Field
                 label="Work email"
@@ -92,6 +127,7 @@ function ContactPage() {
                 onChange={(v) => setForm((s) => ({ ...s, email: v }))}
                 required
                 disabled={isPending}
+                error={error && !form.email ? "Email is required" : undefined}
               />
             </div>
             <Field
@@ -158,6 +194,16 @@ function ContactPage() {
             </div>
           </aside>
         </div>
+
+        <div className="space-y-6">
+          <div className="space-y-2">
+            <h2 className="text-2xl font-semibold">See Your Potential Impact</h2>
+            <p className="text-muted-foreground">
+              Get a preview of how our AI-driven optimization could improve your marketing performance.
+            </p>
+          </div>
+          <LazyAIInsightDemo />
+        </div>
       </div>
     </MainLayout>
   );
@@ -171,6 +217,7 @@ function Field({
   required,
   disabled,
   type = "text",
+  error,
 }: {
   readonly id: string;
   readonly label: string;
@@ -179,19 +226,33 @@ function Field({
   readonly required?: boolean;
   readonly disabled?: boolean;
   readonly type?: string;
+  readonly error?: string;
 }) {
+  const fieldId = generateId(id);
+  const errorId = `${fieldId}-error`;
+  const ariaAttributes = getFormAriaAttributes(fieldId, error);
+
   return (
     <div className="grid gap-2">
-      <Label htmlFor={id}>{label}</Label>
+      <Label htmlFor={fieldId}>
+        {label}
+        {required && <span className="text-red-500 ml-1" aria-label="required">*</span>}
+      </Label>
       <Input
-        id={id}
+        id={fieldId}
         name={id}
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         required={required}
         disabled={disabled}
+        {...ariaAttributes}
       />
+      {error && (
+        <p id={errorId} className="text-sm text-red-600" role="alert">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

@@ -129,4 +129,253 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+  
+  /* Screen reader only utility */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  
+  /* Focus visible for better keyboard navigation */
+  .focus\:not-sr-only:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: inherit;
+    margin: inherit;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+  
+  /* High contrast mode support */
+  @media (prefers-contrast: high) {
+    :root {
+      --border: oklch(0.5 0 0);
+      --ring: oklch(0.3 0 0);
+    }
+    
+    .dark {
+      --border: oklch(0.7 0 0);
+      --ring: oklch(0.8 0 0);
+    }
+  }
+  
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  
+  /* Focus indicators for keyboard navigation */
+  :focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+  }
+}
+
+/* Custom Prose Styles */
+@layer components {
+  .prose {
+    @apply text-foreground max-w-none;
+  }
+  
+  .prose h1 {
+    @apply text-3xl font-bold tracking-tight mb-6 mt-8 first:mt-0;
+    @apply sm:text-4xl; /* Responsive heading */
+  }
+  
+  .prose h2 {
+    @apply text-2xl font-semibold tracking-tight mb-4 mt-8 first:mt-0;
+    @apply sm:text-3xl; /* Responsive heading */
+  }
+  
+  .prose h3 {
+    @apply text-xl font-semibold tracking-tight mb-3 mt-6 first:mt-0;
+    @apply sm:text-2xl; /* Responsive heading */
+  }
+  
+  .prose h4 {
+    @apply text-lg font-semibold tracking-tight mb-2 mt-4 first:mt-0;
+    @apply sm:text-xl; /* Responsive heading */
+  }
+  
+  .prose p {
+    @apply leading-7 mb-4;
+    @apply text-sm sm:text-base; /* Responsive text */
+  }
+  
+  .prose a {
+    @apply text-primary no-underline hover:underline;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm;
+  }
+  
+  .prose strong {
+    @apply font-semibold text-foreground;
+  }
+  
+  .prose em {
+    @apply italic text-muted-foreground;
+  }
+  
+  .prose blockquote {
+    @apply border-l-4 border-primary/20 pl-6 italic text-muted-foreground my-6;
+    @apply pl-4 sm:pl-6; /* Responsive padding */
+  }
+  
+  .prose code {
+    @apply bg-muted px-1.5 py-0.5 rounded text-sm font-mono;
+    @apply text-xs sm:text-sm; /* Responsive code text */
+  }
+  
+  .prose pre {
+    @apply bg-muted border rounded-lg p-4 overflow-x-auto text-sm my-6;
+    @apply p-3 sm:p-4; /* Responsive padding */
+    @apply text-xs sm:text-sm; /* Responsive code text */
+  }
+  
+  .prose pre code {
+    @apply bg-transparent p-0;
+  }
+  
+  .prose ul, .prose ol {
+    @apply mb-4 pl-6;
+    @apply pl-4 sm:pl-6; /* Responsive padding */
+  }
+  
+  .prose ul {
+    @apply list-disc;
+  }
+  
+  .prose ol {
+    @apply list-decimal;
+  }
+  
+  .prose li {
+    @apply mb-1 leading-relaxed;
+    @apply text-sm sm:text-base; /* Responsive text */
+  }
+  
+  .prose img {
+    @apply rounded-lg shadow-sm my-6;
+    @apply my-4 sm:my-6; /* Responsive margins */
+  }
+  
+  .prose hr {
+    @apply border-border my-8;
+    @apply my-6 sm:my-8; /* Responsive margins */
+  }
+  
+  .prose table {
+    @apply border-collapse border border-border my-6 w-full;
+    @apply text-sm; /* Responsive table text */
+    @apply overflow-x-auto; /* Mobile scroll */
+  }
+  
+  .prose th {
+    @apply border border-border bg-muted px-4 py-2 font-semibold text-left;
+    @apply px-2 py-1 sm:px-4 sm:py-2; /* Responsive padding */
+    @apply text-xs sm:text-sm; /* Responsive text */
+  }
+  
+  .prose td {
+    @apply border border-border px-4 py-2;
+    @apply px-2 py-1 sm:px-4 sm:py-2; /* Responsive padding */
+    @apply text-xs sm:text-sm; /* Responsive text */
+  }
+  
+  /* Content type specific styles */
+  .prose-blog h1 {
+    @apply text-3xl font-bold;
+    @apply sm:text-4xl; /* Responsive blog heading */
+  }
+  
+  .prose-case-study h2 {
+    @apply text-primary border-b border-border pb-2;
+  }
+  
+  .prose-case-study blockquote {
+    @apply bg-muted/50 p-4 rounded-lg;
+    @apply p-3 sm:p-4; /* Responsive padding */
+  }
+  
+  .prose-service ul {
+    @apply grid gap-2 list-none pl-0;
+    @apply gap-1 sm:gap-2; /* Responsive gap */
+  }
+  
+  .prose-service li {
+    @apply bg-muted/30 p-3 rounded border-l-2 border-primary;
+    @apply p-2 sm:p-3; /* Responsive padding */
+    @apply text-sm sm:text-base; /* Responsive text */
+  }
+  
+  /* Size variants */
+  .prose-sm {
+    @apply text-sm;
+  }
+  
+  .prose-sm h1 {
+    @apply text-xl sm:text-2xl; /* Responsive small headings */
+  }
+  
+  .prose-sm h2 {
+    @apply text-lg sm:text-xl;
+  }
+  
+  .prose-sm h3 {
+    @apply text-base sm:text-lg;
+  }
+  
+  .prose-sm h4 {
+    @apply text-sm sm:text-base;
+  }
+  
+  /* Mobile-specific improvements */
+  @media (max-width: 640px) {
+    .prose {
+      @apply text-sm leading-relaxed;
+    }
+    
+    .prose h1, .prose h2, .prose h3, .prose h4 {
+      @apply leading-tight;
+    }
+    
+    .prose blockquote {
+      @apply text-sm;
+    }
+    
+    .prose table {
+      @apply block overflow-x-auto whitespace-nowrap;
+    }
+  }
+  
+  /* Touch-friendly improvements */
+  .prose a {
+    @apply min-h-[44px] inline-flex items-center;
+  }
+  
+  /* High contrast mode improvements */
+  @media (prefers-contrast: high) {
+    .prose a {
+      @apply underline;
+    }
+    
+    .prose blockquote {
+      @apply border-l-4 border-foreground;
+    }
+  }
 }
