@@ -9,7 +9,7 @@ export function NewsletterForm() {
   const [email, setEmail] = useState("");
   const { announce, AnnouncerComponent } = useAnnouncer();
   const emailId = generateId("newsletter-email");
-  
+
   const subscribe = useMutation({
     mutationFn: async (payload: { email: string }) => {
       const res = await fetch("/api/newsletter", {
@@ -61,21 +61,37 @@ export function NewsletterForm() {
             aria-invalid={subscribe.isError ? "true" : "false"}
           />
         </div>
-        <Button 
-          type="submit" 
-          disabled={subscribe.isPending || !email} 
+        <Button
+          type="submit"
+          disabled={subscribe.isPending || !email}
           className="sm:w-auto"
-          aria-describedby={subscribe.isSuccess ? `${emailId}-success` : subscribe.isError ? `${emailId}-error` : undefined}
+          aria-describedby={
+            subscribe.isSuccess
+              ? `${emailId}-success`
+              : subscribe.isError
+                ? `${emailId}-error`
+                : undefined
+          }
         >
           {subscribe.isPending ? "Subscribing…" : "Subscribe"}
         </Button>
         {subscribe.isSuccess && (
-          <p id={`${emailId}-success`} className="text-xs text-green-600 sm:ml-2" role="status" aria-live="polite">
+          <p
+            id={`${emailId}-success`}
+            className="text-xs text-green-600 sm:ml-2"
+            role="status"
+            aria-live="polite"
+          >
             Subscribed. Check your inbox.
           </p>
         )}
         {subscribe.isError && (
-          <p id={`${emailId}-error`} className="text-xs text-red-600 sm:ml-2" role="alert" aria-live="assertive">
+          <p
+            id={`${emailId}-error`}
+            className="text-xs text-red-600 sm:ml-2"
+            role="alert"
+            aria-live="assertive"
+          >
             {subscribe.error?.message}
           </p>
         )}

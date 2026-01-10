@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "SparkDigital",
   description:
-    "SparkDigital is an AI-driven digital marketing agency delivering measurable growth with precision media, creative, and analytics.",
+    "Digital Marketing That Works: Get More Leads, Close More Sales. Guaranteed.",
   url: "https://sparkdigital.ai",
   basePath: "",
   social: {
@@ -66,10 +66,22 @@ export const serviceCategories = [
 ];
 
 export const metrics = [
-  { label: "Avg. CAC reduction", value: "28%", detail: "Across paid social & search within 90 days." },
-  { label: "Creative win rate", value: "3.4x", detail: "Improvement in test-to-scale cycles." },
-  { label: "Attribution clarity", value: "92%", detail: "Signals captured post-privacy updates." },
-  { label: "Pipeline velocity", value: "+37%", detail: "From lead → opportunity with revops tuning." },
+  {
+    label: "Monthly Website Visitors",
+    value: "29,337",
+    detail: "Consistent organic and paid traffic growth.",
+  },
+  {
+    label: "Follower Growth",
+    value: "120%",
+    detail: "Within first 2 months across Instagram and Facebook.",
+  },
+  { label: "ROAS", value: "134x", detail: "Return on ad spend across campaigns." },
+  {
+    label: "Monthly Leads",
+    value: "237",
+    detail: "Qualified leads generated consistently.",
+  },
 ];
 
 export const differentiators = [

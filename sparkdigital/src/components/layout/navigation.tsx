@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
-import React, { useState, useRef, useEffect } from "react";
-import { cn } from "~/lib/utils";
+import React, { useEffect, useRef, useState } from "react";
 import { useFocusTrap } from "~/lib/accessibility";
-import { useResponsive, touchFriendly } from "~/lib/responsive";
+import { touchFriendly, useResponsive } from "~/lib/responsive";
+import { cn } from "~/lib/utils";
 import type { NavigationItem } from "./header";
 
 export interface NavigationProps {
@@ -20,19 +20,19 @@ export function Navigation({ items, className }: NavigationProps) {
   // Close mobile menu on escape key
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && mobileMenuOpen) {
+      if (e.key === "Escape" && mobileMenuOpen) {
         setMobileMenuOpen(false);
         toggleButtonRef.current?.focus();
       }
     };
 
     if (mobileMenuOpen) {
-      document.addEventListener('keydown', handleEscape);
+      document.addEventListener("keydown", handleEscape);
       // Prevent body scroll when mobile menu is open
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
       return () => {
-        document.removeEventListener('keydown', handleEscape);
-        document.body.style.overflow = '';
+        document.removeEventListener("keydown", handleEscape);
+        document.body.style.overflow = "";
       };
     }
   }, [mobileMenuOpen]);
@@ -47,10 +47,10 @@ export function Navigation({ items, className }: NavigationProps) {
   return (
     <>
       {/* Desktop Navigation */}
-      <nav 
+      <nav
         className={cn(
           "hidden items-center gap-4 text-sm font-medium md:flex lg:gap-6",
-          className
+          className,
         )}
         role="navigation"
         aria-label="Main navigation"
@@ -64,10 +64,10 @@ export function Navigation({ items, className }: NavigationProps) {
       <button
         ref={toggleButtonRef}
         className={cn(
-          "md:hidden inline-flex items-center justify-center rounded-md border border-border/60",
+          "border-border/60 inline-flex items-center justify-center rounded-md border md:hidden",
           "hover:bg-accent/40 transition-colors",
-          "focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2",
-          touchFriendly.minTouchTarget // Ensure touch-friendly size
+          "focus:ring-primary focus:ring-2 focus:ring-offset-2 focus:outline-none",
+          touchFriendly.minTouchTarget, // Ensure touch-friendly size
         )}
         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -79,10 +79,10 @@ export function Navigation({ items, className }: NavigationProps) {
 
       {/* Mobile Navigation Menu */}
       {mobileMenuOpen && (
-        <MobileNavigationMenu 
+        <MobileNavigationMenu
           ref={mobileMenuRef}
-          items={items} 
-          onClose={() => setMobileMenuOpen(false)} 
+          items={items}
+          onClose={() => setMobileMenuOpen(false)}
         />
       )}
     </>
@@ -102,12 +102,12 @@ function NavigationLink({ item, mobile = false, onClick }: NavigationLinkProps) 
         "focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2",
         "hover:bg-accent/40",
         touchFriendly.minTouchTarget, // Touch-friendly size
-        touchFriendly.buttonPadding // Touch-friendly padding
+        touchFriendly.buttonPadding, // Touch-friendly padding
       )
     : cn(
         "text-muted-foreground transition-colors hover:text-foreground",
         "focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm",
-        "px-2 py-1" // Ensure adequate click target
+        "px-2 py-1", // Ensure adequate click target
       );
 
   return (
@@ -116,8 +116,8 @@ function NavigationLink({ item, mobile = false, onClick }: NavigationLinkProps) 
       className={baseClasses}
       onClick={onClick}
       activeProps={{
-        className: mobile 
-          ? "bg-accent/60 text-foreground" 
+        className: mobile
+          ? "bg-accent/60 text-foreground"
           : "text-foreground underline underline-offset-8",
       }}
       aria-current={item.isActive ? "page" : undefined}
@@ -137,39 +137,36 @@ const MobileNavigationMenu = React.forwardRef<HTMLDivElement, MobileNavigationMe
     return (
       <>
         {/* Backdrop */}
-        <div 
-          className="fixed inset-0 z-40 bg-background/80 backdrop-blur-sm md:hidden"
+        <div
+          className="bg-background/80 fixed inset-0 z-40 backdrop-blur-sm md:hidden"
           onClick={onClose}
           aria-hidden="true"
         />
-        
+
         {/* Menu */}
-        <div 
+        <div
           ref={ref}
           id="mobile-navigation-menu"
           className={cn(
             "fixed inset-x-0 top-full z-50 md:hidden",
-            "border-t border-border/60 bg-background shadow-lg",
-            "max-h-[calc(100vh-4rem)] overflow-y-auto" // Prevent menu from being too tall
+            "border-border/60 bg-background border-t shadow-lg",
+            "max-h-[calc(100vh-4rem)] overflow-y-auto", // Prevent menu from being too tall
           )}
           role="navigation"
           aria-label="Mobile navigation"
         >
-          <div className={cn(
-            "flex flex-col px-4 py-6",
-            touchFriendly.touchSpacing // Touch-friendly spacing
-          )}>
+          <div
+            className={cn(
+              "flex flex-col px-4 py-6",
+              touchFriendly.touchSpacing, // Touch-friendly spacing
+            )}
+          >
             {items.map((item) => (
-              <NavigationLink 
-                key={item.href} 
-                item={item} 
-                mobile 
-                onClick={onClose} 
-              />
+              <NavigationLink key={item.href} item={item} mobile onClick={onClose} />
             ))}
           </div>
         </div>
       </>
     );
-  }
+  },
 );

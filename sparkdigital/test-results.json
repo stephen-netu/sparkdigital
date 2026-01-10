@@ -1,1 +1,94 @@
-{"numTotalTestSuites":3,"numPassedTestSuites":3,"numFailedTestSuites":0,"numPendingTestSuites":0,"numTotalTests":6,"numPassedTests":6,"numFailedTests":0,"numPendingTests":0,"numTodoTests":0,"snapshot":{"added":0,"failure":false,"filesAdded":0,"filesRemoved":0,"filesRemovedList":[],"filesUnmatched":0,"filesUpdated":0,"matched":0,"total":0,"unchecked":0,"uncheckedKeysByFile":[],"unmatched":0,"updated":0,"didUpdate":false},"startTime":1767983894683,"success":true,"testResults":[{"assertionResults":[{"ancestorTitles":["Visual Regression Testing"],"fullName":"Visual Regression Testing should render components consistently with various prop combinations","status":"passed","title":"should render components consistently with various prop combinations","duration":2.945875000000001,"failureMessages":[],"meta":{}},{"ancestorTitles":["Visual Regression Testing"],"fullName":"Visual Regression Testing should maintain consistent spacing and layout across viewport sizes","status":"passed","title":"should maintain consistent spacing and layout across viewport sizes","duration":2.1019169999999576,"failureMessages":[],"meta":{}},{"ancestorTitles":["Visual Regression Testing"],"fullName":"Visual Regression Testing should render theme variations consistently","status":"passed","title":"should render theme variations consistently","duration":1.9826669999999922,"failureMessages":[],"meta":{}},{"ancestorTitles":["Visual Regression Testing"],"fullName":"Visual Regression Testing should maintain consistent component states across interactions","status":"passed","title":"should maintain consistent component states across interactions","duration":0.618082999999956,"failureMessages":[],"meta":{}},{"ancestorTitles":["Component Snapshot Consistency"],"fullName":"Component Snapshot Consistency should maintain consistent DOM structure for form components","status":"passed","title":"should maintain consistent DOM structure for form components","duration":1.3403339999999844,"failureMessages":[],"meta":{}},{"ancestorTitles":["Component Snapshot Consistency"],"fullName":"Component Snapshot Consistency should maintain consistent navigation structure","status":"passed","title":"should maintain consistent navigation structure","duration":3.2859999999999445,"failureMessages":[],"meta":{}}],"startTime":1767983895243,"endTime":1767983895255.286,"status":"passed","message":"","name":"/Users/netu/Projects/sparkdigital/sparkdigital/src/test/visual-regression.test.ts"}]}
+{
+  "numTotalTestSuites": 3,
+  "numPassedTestSuites": 3,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 6,
+  "numPassedTests": 6,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1767983894683,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Visual Regression Testing"],
+          "fullName": "Visual Regression Testing should render components consistently with various prop combinations",
+          "status": "passed",
+          "title": "should render components consistently with various prop combinations",
+          "duration": 2.945875000000001,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["Visual Regression Testing"],
+          "fullName": "Visual Regression Testing should maintain consistent spacing and layout across viewport sizes",
+          "status": "passed",
+          "title": "should maintain consistent spacing and layout across viewport sizes",
+          "duration": 2.1019169999999576,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["Visual Regression Testing"],
+          "fullName": "Visual Regression Testing should render theme variations consistently",
+          "status": "passed",
+          "title": "should render theme variations consistently",
+          "duration": 1.9826669999999922,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["Visual Regression Testing"],
+          "fullName": "Visual Regression Testing should maintain consistent component states across interactions",
+          "status": "passed",
+          "title": "should maintain consistent component states across interactions",
+          "duration": 0.618082999999956,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["Component Snapshot Consistency"],
+          "fullName": "Component Snapshot Consistency should maintain consistent DOM structure for form components",
+          "status": "passed",
+          "title": "should maintain consistent DOM structure for form components",
+          "duration": 1.3403339999999844,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["Component Snapshot Consistency"],
+          "fullName": "Component Snapshot Consistency should maintain consistent navigation structure",
+          "status": "passed",
+          "title": "should maintain consistent navigation structure",
+          "duration": 3.2859999999999445,
+          "failureMessages": [],
+          "meta": {}
+        }
+      ],
+      "startTime": 1767983895243,
+      "endTime": 1767983895255.286,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/netu/Projects/sparkdigital/sparkdigital/src/test/visual-regression.test.ts"
+    }
+  ]
+}

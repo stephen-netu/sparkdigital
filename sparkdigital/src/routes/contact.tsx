@@ -1,30 +1,31 @@
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { MainLayout } from "~/components/layout/main-layout";
 import { NewsletterForm } from "~/components/newsletter-form";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
-import { MainLayout } from "~/components/layout/main-layout";
-import { buildSeo } from "~/lib/seo";
 import { generateId, getFormAriaAttributes, useAnnouncer } from "~/lib/accessibility";
-import { getResponsiveContainer, getResponsiveGrid, mobilePatterns, useResponsive } from "~/lib/responsive";
-import { createLazyComponent, ContentSkeleton } from "~/lib/lazy-loading";
+import { ContentSkeleton, createLazyComponent } from "~/lib/lazy-loading";
+import { getResponsiveContainer, useResponsive } from "~/lib/responsive";
+import { buildSeo } from "~/lib/seo";
 
 // Lazy load the AI Insight Demo component
 const LazyAIInsightDemo = createLazyComponent(
-  () => import("~/components/ai-insight-demo").then(m => ({ default: m.AIInsightDemo })),
+  () =>
+    import("~/components/ai-insight-demo").then((m) => ({ default: m.AIInsightDemo })),
   () => (
-    <div className="rounded-2xl border border-border/60 bg-card/70 p-6 shadow-sm">
+    <div className="border-border/60 bg-card/70 rounded-2xl border p-6 shadow-sm">
       <div className="space-y-4">
         <div className="space-y-2">
-          <div className="h-6 w-64 bg-muted rounded animate-pulse" />
-          <div className="h-4 w-96 bg-muted rounded animate-pulse" />
+          <div className="bg-muted h-6 w-64 animate-pulse rounded" />
+          <div className="bg-muted h-4 w-96 animate-pulse rounded" />
         </div>
         <ContentSkeleton lines={4} />
       </div>
     </div>
-  )
+  ),
 );
 
 type ContactForm = {
@@ -72,7 +73,10 @@ function ContactPage() {
       return res.json();
     },
     onSuccess: () => {
-      announce("Message sent successfully. We'll reply within one business day.", "polite");
+      announce(
+        "Message sent successfully. We'll reply within one business day.",
+        "polite",
+      );
     },
     onError: (error) => {
       announce(`Error sending message: ${error.message}`, "assertive");
@@ -87,25 +91,24 @@ function ContactPage() {
   return (
     <MainLayout>
       <AnnouncerComponent />
-      <div className={cn(
-        getResponsiveContainer('lg'),
-        "flex flex-col gap-8 sm:gap-10"
-      )}>
+      <div className={cn(getResponsiveContainer("lg"), "flex flex-col gap-8 sm:gap-10")}>
         <header className="space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-primary">
+          <p className="text-primary text-xs font-semibold tracking-[0.1em] uppercase">
             Contact
           </p>
-          <h1 className="text-4xl font-semibold leading-tight">Let’s map your next 90 days.</h1>
-          <p className="text-lg text-muted-foreground">
-            We respond within one business day with a proposed clarity sprint and the first three experiments
-            we’d run.
+          <h1 className="text-4xl leading-tight font-semibold">
+            Let’s map your next 90 days.
+          </h1>
+          <p className="text-muted-foreground text-lg">
+            We respond within one business day with a proposed clarity sprint and the
+            first three experiments we’d run.
           </p>
         </header>
 
         <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
           <form
             onSubmit={submit}
-            className="rounded-2xl border border-border/60 bg-card/70 p-6 shadow-sm space-y-4"
+            className="border-border/60 bg-card/70 space-y-4 rounded-2xl border p-6 shadow-sm"
             noValidate
             aria-label="Contact form"
           >
@@ -143,7 +146,7 @@ function ContactPage() {
                 id="message"
                 required
                 minLength={20}
-                className="min-h-[140px] rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm outline-none ring-offset-background placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                className="border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:ring-primary min-h-[140px] rounded-md border px-3 py-2 text-sm shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                 value={form.message}
                 onChange={(e) => setForm((s) => ({ ...s, message: e.target.value }))}
                 disabled={isPending}
@@ -159,23 +162,30 @@ function ContactPage() {
               />
               Keep me updated with SparkDigital insights.
             </label>
-            <Button type="submit" size="lg" disabled={isPending} className="w-full sm:w-auto">
+            <Button
+              type="submit"
+              size="lg"
+              disabled={isPending}
+              className="w-full sm:w-auto"
+            >
               {isPending ? "Sending..." : "Send message"}
             </Button>
             {isSuccess && (
-              <p className="text-sm text-green-600">Thanks — we’ll reply within one business day.</p>
+              <p className="text-sm text-green-600">
+                Thanks — we’ll reply within one business day.
+              </p>
             )}
             {error && <p className="text-sm text-red-600">{error.message}</p>}
           </form>
 
-          <aside className="rounded-2xl border border-border/60 bg-card/70 p-6 shadow-sm space-y-4 text-sm text-muted-foreground">
-            <p className="text-lg font-semibold text-foreground">What to expect</p>
+          <aside className="border-border/60 bg-card/70 text-muted-foreground space-y-4 rounded-2xl border p-6 text-sm shadow-sm">
+            <p className="text-foreground text-lg font-semibold">What to expect</p>
             <ul className="space-y-2">
               <li>Response within one business day.</li>
               <li>Lightweight data request to baseline performance.</li>
               <li>Three recommended experiments with projected impact.</li>
             </ul>
-            <div className="rounded-xl border border-border/60 bg-background/80 p-4">
+            <div className="border-border/60 bg-background/80 rounded-xl border p-4">
               <p className="text-foreground font-semibold">Prefer email?</p>
               <a
                 className="text-primary underline"
@@ -187,8 +197,9 @@ function ContactPage() {
 
             <div className="space-y-2 pt-2">
               <p className="text-foreground font-semibold">Stay in the loop</p>
-              <p className="text-xs text-muted-foreground">
-                Monthly signals on creative rotation, attribution resilience, and growth experiments.
+              <p className="text-muted-foreground text-xs">
+                Monthly signals on creative rotation, attribution resilience, and growth
+                experiments.
               </p>
               <NewsletterForm />
             </div>
@@ -199,7 +210,8 @@ function ContactPage() {
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold">See Your Potential Impact</h2>
             <p className="text-muted-foreground">
-              Get a preview of how our AI-driven optimization could improve your marketing performance.
+              Get a preview of how our AI-driven optimization could improve your marketing
+              performance.
             </p>
           </div>
           <LazyAIInsightDemo />
@@ -236,7 +248,11 @@ function Field({
     <div className="grid gap-2">
       <Label htmlFor={fieldId}>
         {label}
-        {required && <span className="text-red-500 ml-1" aria-label="required">*</span>}
+        {required && (
+          <span className="ml-1 text-red-500" aria-label="required">
+            *
+          </span>
+        )}
       </Label>
       <Input
         id={fieldId}

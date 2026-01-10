@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { getAllPosts } from "~/lib/content";
 import { siteConfig } from "~/config/site";
+import { getAllPosts } from "~/lib/content";
 
 const staticPaths = ["/", "/services", "/about", "/contact", "/blog", "/privacy"];
 

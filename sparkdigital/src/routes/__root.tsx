@@ -1,15 +1,20 @@
 /// <reference types="vite/client" />
 import type { QueryClient } from "@tanstack/react-query";
-import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import {
+  createRootRouteWithContext,
+  HeadContent,
+  Outlet,
+  Scripts,
+} from "@tanstack/react-router";
 
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
-import { authQueryOptions, type AuthQueryResult } from "~/lib/auth/queries";
-import appCss from "~/styles.css?url";
-import { buildSeo } from "~/lib/seo";
 import { siteConfig } from "~/config/site";
+import { authQueryOptions, type AuthQueryResult } from "~/lib/auth/queries";
+import { buildSeo } from "~/lib/seo";
+import appCss from "~/styles.css?url";
 
 import { ThemeProvider } from "~/components/theme-provider";
 import { Toaster } from "~/components/ui/sonner";
@@ -35,7 +40,11 @@ export const Route = createRootRouteWithContext<{
     });
     return {
       ...seo,
-      meta: [{ charSet: "utf-8" }, { name: "viewport", content: "width=device-width, initial-scale=1" }, ...(seo.meta ?? [])],
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        ...(seo.meta ?? []),
+      ],
       links: [{ rel: "stylesheet", href: appCss }, ...(seo.links ?? [])],
     };
   },

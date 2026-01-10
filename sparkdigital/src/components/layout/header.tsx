@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { Button } from "~/components/ui/button";
 import { ThemeToggle } from "~/components/theme-toggle";
-import { Navigation } from "./navigation";
-import { cn } from "~/lib/utils";
+import { Button } from "~/components/ui/button";
 import { SkipLink } from "~/lib/accessibility";
 import { getResponsiveContainer, useResponsive } from "~/lib/responsive";
+import { cn } from "~/lib/utils";
+import { Navigation } from "./navigation";
 
 export interface CTAButtonProps {
   label: string;
@@ -33,45 +33,51 @@ export function Header({ navigation, logo, ctaButton, className }: HeaderProps) 
   return (
     <>
       <SkipLink />
-      <header 
+      <header
         className={cn(
-          "sticky top-0 z-20 border-b border-border/60 bg-background/80 backdrop-blur",
-          className
+          "border-border/60 bg-background/80 sticky top-0 z-20 border-b backdrop-blur",
+          className,
         )}
         role="banner"
       >
-        <div className={cn(
-          getResponsiveContainer('xl'),
-          "flex items-center justify-between py-3 sm:py-4"
-        )}>
+        <div
+          className={cn(
+            getResponsiveContainer("xl"),
+            "flex items-center justify-between py-3 sm:py-4",
+          )}
+        >
           {/* Logo Section */}
-          <Link 
-            to="/" 
+          <Link
+            to="/"
             className={cn(
-              "flex items-center gap-2 hover:opacity-90 transition-opacity",
-              "focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-md",
-              "min-h-[44px]" // Touch-friendly minimum size
+              "flex items-center gap-2 transition-opacity hover:opacity-90",
+              "focus:ring-primary rounded-md focus:ring-2 focus:ring-offset-2 focus:outline-none",
+              "min-h-[44px]", // Touch-friendly minimum size
             )}
             aria-label={`${logo} - Home`}
           >
-            <div 
+            <div
               className={cn(
-                "rounded-lg bg-gradient-to-br from-primary via-primary/70 to-accent shadow-sm",
-                "h-8 w-8 sm:h-9 sm:w-9" // Responsive logo size
+                "from-primary via-primary/70 to-accent rounded-lg bg-gradient-to-br shadow-sm",
+                "h-8 w-8 sm:h-9 sm:w-9", // Responsive logo size
               )}
               aria-hidden="true"
             />
             <div className="min-w-0 flex-1">
-              <div className={cn(
-                "font-semibold truncate",
-                "text-base sm:text-lg" // Responsive text size
-              )}>
+              <div
+                className={cn(
+                  "truncate font-semibold",
+                  "text-base sm:text-lg", // Responsive text size
+                )}
+              >
                 {logo}
               </div>
-              <p className={cn(
-                "text-muted-foreground truncate",
-                "text-xs sm:text-xs" // Consistent small text
-              )}>
+              <p
+                className={cn(
+                  "text-muted-foreground truncate",
+                  "text-xs sm:text-xs", // Consistent small text
+                )}
+              >
                 AI-driven digital marketing
               </p>
             </div>
@@ -84,23 +90,21 @@ export function Header({ navigation, logo, ctaButton, className }: HeaderProps) 
           <div className="flex items-center gap-2 sm:gap-3">
             <ThemeToggle />
             {ctaButton && (
-              <Button 
-                render={<Link to={ctaButton.href} />} 
-                nativeButton={false} 
+              <Button
+                render={<Link to={ctaButton.href} />}
+                nativeButton={false}
                 size={isMobile ? "sm" : ctaButton.size || "sm"}
                 variant={ctaButton.variant || "default"}
                 aria-label={`${ctaButton.label} - Opens contact page`}
                 className={cn(
                   "min-h-[44px] min-w-[44px]", // Touch-friendly size
-                  isMobile && "px-3" // Adjust padding on mobile
+                  isMobile && "px-3", // Adjust padding on mobile
                 )}
               >
                 <span className={isMobile ? "sr-only sm:not-sr-only" : ""}>
                   {ctaButton.label}
                 </span>
-                {isMobile && (
-                  <span className="sm:hidden">Contact</span>
-                )}
+                {isMobile && <span className="sm:hidden">Contact</span>}
               </Button>
             )}
           </div>

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
@@ -33,7 +33,12 @@ export function AIInsightDemo() {
   const [showResults, setShowResults] = useState(false);
 
   const calculateInsights = async () => {
-    if (!inputs.monthlyBudget || !inputs.currentCTR || !inputs.currentConversionRate || !inputs.averageOrderValue) {
+    if (
+      !inputs.monthlyBudget ||
+      !inputs.currentCTR ||
+      !inputs.currentConversionRate ||
+      !inputs.averageOrderValue
+    ) {
       return;
     }
 
@@ -41,7 +46,7 @@ export function AIInsightDemo() {
     setShowResults(false);
 
     // Simulate AI calculation delay
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    await new Promise((resolve) => setTimeout(resolve, 2000));
 
     const budget = parseFloat(inputs.monthlyBudget);
     const ctr = parseFloat(inputs.currentCTR);
@@ -51,14 +56,18 @@ export function AIInsightDemo() {
     // AI-powered projections (simplified algorithm for demo)
     const aiOptimizationFactor = 1.3 + Math.random() * 0.4; // 30-70% improvement
     const projectedCTR = Math.min(ctr * aiOptimizationFactor, 15); // Cap at 15%
-    const projectedConversionRate = Math.min(conversionRate * (1.2 + Math.random() * 0.3), 8); // 20-50% improvement
-    
+    const projectedConversionRate = Math.min(
+      conversionRate * (1.2 + Math.random() * 0.3),
+      8,
+    ); // 20-50% improvement
+
     const currentConversions = (budget / 2) * (ctr / 100) * (conversionRate / 100); // Assuming $2 CPC
-    const projectedConversions = (budget / 2) * (projectedCTR / 100) * (projectedConversionRate / 100);
-    
+    const projectedConversions =
+      (budget / 2) * (projectedCTR / 100) * (projectedConversionRate / 100);
+
     const currentROAS = (currentConversions * aov) / budget;
     const projectedROAS = (projectedConversions * aov) / budget;
-    
+
     const confidence = 85 + Math.random() * 10; // 85-95% confidence
 
     setInsights({
@@ -87,11 +96,11 @@ export function AIInsightDemo() {
   };
 
   return (
-    <div className="rounded-2xl border border-border/60 bg-card/70 p-6 shadow-sm">
+    <div className="border-border/60 bg-card/70 rounded-2xl border p-6 shadow-sm">
       <div className="space-y-4">
         <div className="space-y-2">
           <h3 className="text-xl font-semibold">AI Marketing Impact Calculator</h3>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-muted-foreground text-sm">
             See how our AI-driven optimization could improve your marketing performance
           </p>
         </div>
@@ -104,11 +113,13 @@ export function AIInsightDemo() {
               type="number"
               placeholder="10000"
               value={inputs.monthlyBudget}
-              onChange={(e) => setInputs(prev => ({ ...prev, monthlyBudget: e.target.value }))}
+              onChange={(e) =>
+                setInputs((prev) => ({ ...prev, monthlyBudget: e.target.value }))
+              }
               disabled={isCalculating}
             />
           </div>
-          
+
           <div className="space-y-2">
             <Label htmlFor="ctr">Current CTR (%)</Label>
             <Input
@@ -117,11 +128,13 @@ export function AIInsightDemo() {
               step="0.1"
               placeholder="2.5"
               value={inputs.currentCTR}
-              onChange={(e) => setInputs(prev => ({ ...prev, currentCTR: e.target.value }))}
+              onChange={(e) =>
+                setInputs((prev) => ({ ...prev, currentCTR: e.target.value }))
+              }
               disabled={isCalculating}
             />
           </div>
-          
+
           <div className="space-y-2">
             <Label htmlFor="conversion">Conversion Rate (%)</Label>
             <Input
@@ -130,11 +143,13 @@ export function AIInsightDemo() {
               step="0.1"
               placeholder="3.2"
               value={inputs.currentConversionRate}
-              onChange={(e) => setInputs(prev => ({ ...prev, currentConversionRate: e.target.value }))}
+              onChange={(e) =>
+                setInputs((prev) => ({ ...prev, currentConversionRate: e.target.value }))
+              }
               disabled={isCalculating}
             />
           </div>
-          
+
           <div className="space-y-2">
             <Label htmlFor="aov">Average Order Value ($)</Label>
             <Input
@@ -142,21 +157,29 @@ export function AIInsightDemo() {
               type="number"
               placeholder="150"
               value={inputs.averageOrderValue}
-              onChange={(e) => setInputs(prev => ({ ...prev, averageOrderValue: e.target.value }))}
+              onChange={(e) =>
+                setInputs((prev) => ({ ...prev, averageOrderValue: e.target.value }))
+              }
               disabled={isCalculating}
             />
           </div>
         </div>
 
         <div className="flex gap-2">
-          <Button 
+          <Button
             onClick={calculateInsights}
-            disabled={isCalculating || !inputs.monthlyBudget || !inputs.currentCTR || !inputs.currentConversionRate || !inputs.averageOrderValue}
+            disabled={
+              isCalculating ||
+              !inputs.monthlyBudget ||
+              !inputs.currentCTR ||
+              !inputs.currentConversionRate ||
+              !inputs.averageOrderValue
+            }
             className="flex-1 sm:flex-none"
           >
             {isCalculating ? "Analyzing..." : "Calculate AI Impact"}
           </Button>
-          
+
           {showResults && (
             <Button variant="outline" onClick={resetDemo}>
               Reset
@@ -165,31 +188,37 @@ export function AIInsightDemo() {
         </div>
 
         {isCalculating && (
-          <div className="space-y-3 animate-pulse">
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <div className="h-2 w-2 bg-primary rounded-full animate-bounce"></div>
+          <div className="animate-pulse space-y-3">
+            <div className="text-muted-foreground flex items-center gap-2 text-sm">
+              <div className="bg-primary h-2 w-2 animate-bounce rounded-full"></div>
               Analyzing current performance patterns...
             </div>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <div className="h-2 w-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+            <div className="text-muted-foreground flex items-center gap-2 text-sm">
+              <div
+                className="bg-primary h-2 w-2 animate-bounce rounded-full"
+                style={{ animationDelay: "0.2s" }}
+              ></div>
               Identifying optimization opportunities...
             </div>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <div className="h-2 w-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
+            <div className="text-muted-foreground flex items-center gap-2 text-sm">
+              <div
+                className="bg-primary h-2 w-2 animate-bounce rounded-full"
+                style={{ animationDelay: "0.4s" }}
+              ></div>
               Generating AI-powered projections...
             </div>
           </div>
         )}
 
         {showResults && insights && (
-          <div className="space-y-4 border-t border-border/60 pt-4">
+          <div className="border-border/60 space-y-4 border-t pt-4">
             <div className="flex items-center justify-between">
               <h4 className="font-semibold">AI-Powered Projections</h4>
-              <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">
+              <span className="rounded-full bg-green-100 px-2 py-1 text-xs text-green-800">
                 {insights.confidence.toFixed(0)}% Confidence
               </span>
             </div>
-            
+
             <div className="grid gap-3 sm:grid-cols-3">
               <MetricCard
                 label="Click-Through Rate"
@@ -198,7 +227,7 @@ export function AIInsightDemo() {
                 unit="%"
                 format={(val) => val.toFixed(2)}
               />
-              
+
               <MetricCard
                 label="Monthly Conversions"
                 current={insights.currentConversions}
@@ -206,7 +235,7 @@ export function AIInsightDemo() {
                 unit=""
                 format={(val) => Math.round(val).toString()}
               />
-              
+
               <MetricCard
                 label="Return on Ad Spend"
                 current={insights.currentROAS}
@@ -216,33 +245,47 @@ export function AIInsightDemo() {
               />
             </div>
 
-            <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 space-y-2">
-              <p className="font-semibold text-primary">Projected Monthly Impact</p>
+            <div className="bg-primary/5 border-primary/20 space-y-2 rounded-lg border p-4">
+              <p className="text-primary font-semibold">Projected Monthly Impact</p>
               <div className="grid gap-2 text-sm">
                 <div className="flex justify-between">
                   <span>Additional Conversions:</span>
                   <span className="font-semibold text-green-600">
-                    +{Math.round(insights.projectedConversions - insights.currentConversions)}
+                    +
+                    {Math.round(
+                      insights.projectedConversions - insights.currentConversions,
+                    )}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span>Revenue Increase:</span>
                   <span className="font-semibold text-green-600">
-                    +${Math.round((insights.projectedConversions - insights.currentConversions) * parseFloat(inputs.averageOrderValue)).toLocaleString()}
+                    +$
+                    {Math.round(
+                      (insights.projectedConversions - insights.currentConversions) *
+                        parseFloat(inputs.averageOrderValue),
+                    ).toLocaleString()}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span>ROAS Improvement:</span>
                   <span className="font-semibold text-green-600">
-                    +{((insights.projectedROAS - insights.currentROAS) / insights.currentROAS * 100).toFixed(0)}%
+                    +
+                    {(
+                      ((insights.projectedROAS - insights.currentROAS) /
+                        insights.currentROAS) *
+                      100
+                    ).toFixed(0)}
+                    %
                   </span>
                 </div>
               </div>
             </div>
 
-            <p className="text-xs text-muted-foreground">
-              * Projections based on SparkDigital's AI optimization algorithms and historical client performance data.
-              Actual results may vary based on industry, competition, and campaign execution.
+            <p className="text-muted-foreground text-xs">
+              * Projections based on SparkDigital's AI optimization algorithms and
+              historical client performance data. Actual results may vary based on
+              industry, competition, and campaign execution.
             </p>
           </div>
         )}
@@ -261,18 +304,24 @@ interface MetricCardProps {
 
 function MetricCard({ label, current, projected, unit, format }: MetricCardProps) {
   const improvement = ((projected - current) / current) * 100;
-  
+
   return (
-    <div className="space-y-2 p-3 bg-background/50 rounded-lg border border-border/40">
-      <p className="text-xs font-medium text-muted-foreground">{label}</p>
+    <div className="bg-background/50 border-border/40 space-y-2 rounded-lg border p-3">
+      <p className="text-muted-foreground text-xs font-medium">{label}</p>
       <div className="space-y-1">
         <div className="flex items-center justify-between text-sm">
           <span className="text-muted-foreground">Current:</span>
-          <span>{format(current)}{unit}</span>
+          <span>
+            {format(current)}
+            {unit}
+          </span>
         </div>
         <div className="flex items-center justify-between text-sm">
           <span className="text-muted-foreground">Projected:</span>
-          <span className="font-semibold text-primary">{format(projected)}{unit}</span>
+          <span className="text-primary font-semibold">
+            {format(projected)}
+            {unit}
+          </span>
         </div>
         <div className="flex items-center justify-between text-xs">
           <span className="text-muted-foreground">Improvement:</span>

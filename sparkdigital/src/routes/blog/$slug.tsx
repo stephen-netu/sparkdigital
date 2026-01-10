@@ -1,8 +1,8 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import DOMPurify from "isomorphic-dompurify";
 import { MainLayout } from "~/components/layout/main-layout";
-import { buildSeo } from "~/lib/seo";
 import { getPostBySlug } from "~/lib/content";
+import { buildSeo } from "~/lib/seo";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -30,16 +30,16 @@ function PostPage() {
     <MainLayout>
       <article className="mx-auto flex max-w-4xl flex-col gap-6">
         <header className="space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-primary">
+          <p className="text-primary text-xs font-semibold tracking-[0.1em] uppercase">
             {post.category ?? "Insights"}
           </p>
-          <h1 className="text-4xl font-semibold leading-tight">{post.title}</h1>
+          <h1 className="text-4xl leading-tight font-semibold">{post.title}</h1>
           <p className="text-muted-foreground text-sm">{post.description}</p>
-          <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+          <div className="text-muted-foreground flex flex-wrap items-center gap-3 text-xs">
             <span>{new Date(post.date).toLocaleDateString()}</span>
             {post.readingTime && <span>{post.readingTime}</span>}
             {(post.tags ?? []).map((t: string) => (
-              <span key={t} className="rounded-full border border-border/70 px-3 py-1">
+              <span key={t} className="border-border/70 rounded-full border px-3 py-1">
                 #{t}
               </span>
             ))}
@@ -48,13 +48,13 @@ function PostPage() {
             <img
               src={post.hero}
               alt={post.title}
-              className="mt-2 h-auto w-full rounded-2xl border border-border/60 object-cover shadow-sm"
+              className="border-border/60 mt-2 h-auto w-full rounded-2xl border object-cover shadow-sm"
             />
           )}
         </header>
 
         <div
-          className="prose prose-neutral max-w-none dark:prose-invert prose-headings:tracking-tight prose-p:text-muted-foreground"
+          className="prose prose-neutral dark:prose-invert prose-headings:tracking-tight prose-p:text-muted-foreground max-w-none"
           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.html) }}
         />
       </article>

@@ -28,7 +28,9 @@ function SignupForm() {
         {
           onError: ({ error }: { error: unknown }) => {
             const message =
-              error instanceof Error ? error.message : "An error occurred while signing up.";
+              error instanceof Error
+                ? error.message
+                : "An error occurred while signing up.";
             toast.error(message);
           },
           onSuccess: () => {

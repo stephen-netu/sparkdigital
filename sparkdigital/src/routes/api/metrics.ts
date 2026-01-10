@@ -1,11 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import { sampleMetrics } from "~/config/site";
 
 // Query parameters validation schema
 const metricsQuerySchema = z.object({
   timeRange: z.enum(["7d", "30d", "90d", "1y"]).optional().default("30d"),
-  category: z.enum(["all", "performance", "attribution", "creative", "pipeline"]).optional().default("all"),
+  category: z
+    .enum(["all", "performance", "attribution", "creative", "pipeline"])
+    .optional()
+    .default("all"),
   format: z.enum(["json", "csv"]).optional().default("json"),
 });
 
@@ -148,43 +150,60 @@ function generateEnhancedMetrics(timeRange: string, category: string): MetricDat
 
   // Filter by category if specified
   if (category !== "all") {
-    return baseMetrics.filter(metric => metric.category === category);
+    return baseMetrics.filter((metric) => metric.category === category);
   }
 
   return baseMetrics;
 }
 
 // Generate historical data points based on time range
-function generateHistoricalData(timeRange: string, currentValue: number, trendValue: number): Array<{ date: string; value: number }> {
-  const days = timeRange === "7d" ? 7 : timeRange === "30d" ? 30 : timeRange === "90d" ? 90 : 365;
+function generateHistoricalData(
+  timeRange: string,
+  currentValue: number,
+  trendValue: number,
+): Array<{ date: string; value: number }> {
+  const days =
+    timeRange === "7d" ? 7 : timeRange === "30d" ? 30 : timeRange === "90d" ? 90 : 365;
   const data: Array<{ date: string; value: number }> = [];
-  
+
   for (let i = days; i >= 0; i--) {
     const date = new Date();
     date.setDate(date.getDate() - i);
-    
+
     // Calculate value based on trend
     const progress = (days - i) / days;
     const trendMultiplier = trendValue / 100;
-    const historicalValue = currentValue / (1 + (trendMultiplier * progress));
-    
+    const historicalValue = currentValue / (1 + trendMultiplier * progress);
+
     // Add some realistic variance
     const variance = (Math.random() - 0.5) * 0.1;
     const value = Math.max(0, historicalValue * (1 + variance));
-    
+
     data.push({
-      date: date.toISOString().split('T')[0],
+      date: date.toISOString().split("T")[0],
       value: Math.round(value * 100) / 100,
     });
   }
-  
+
   return data;
 }
 
 // Convert metrics to CSV format
 function convertToCSV(metrics: MetricData[]): string {
-  const headers = ["ID", "Label", "Current", "Target", "Unit", "Category", "Trend", "Trend Value", "Description", "Last Updated", "Confidence"];
-  const rows = metrics.map(metric => [
+  const headers = [
+    "ID",
+    "Label",
+    "Current",
+    "Target",
+    "Unit",
+    "Category",
+    "Trend",
+    "Trend Value",
+    "Description",
+    "Last Updated",
+    "Confidence",
+  ];
+  const rows = metrics.map((metric) => [
     metric.id,
     metric.label,
     metric.current.toString(),
@@ -197,8 +216,8 @@ function convertToCSV(metrics: MetricData[]): string {
     metric.lastUpdated,
     metric.confidence.toString(),
   ]);
-  
-  return [headers, ...rows].map(row => row.join(",")).join("\n");
+
+  return [headers, ...rows].map((row) => row.join(",")).join("\n");
 }
 
 export const Route = createFileRoute("/api/metrics")({
@@ -217,17 +236,17 @@ export const Route = createFileRoute("/api/metrics")({
           const parsed = metricsQuerySchema.safeParse(queryParams);
           if (!parsed.success) {
             return new Response(
-              JSON.stringify({ 
-                error: "Invalid query parameters", 
-                issues: parsed.error.issues.map(issue => ({
-                  field: issue.path.join('.'),
-                  message: issue.message
-                }))
+              JSON.stringify({
+                error: "Invalid query parameters",
+                issues: parsed.error.issues.map((issue) => ({
+                  field: issue.path.join("."),
+                  message: issue.message,
+                })),
               }),
-              { 
+              {
                 status: 400,
-                headers: { "Content-Type": "application/json" }
-              }
+                headers: { "Content-Type": "application/json" },
+              },
             );
           }
 
@@ -240,29 +259,33 @@ export const Route = createFileRoute("/api/metrics")({
 
           let metrics: MetricData[];
 
-          if (cached && (now - cached.timestamp) < CACHE_TTL) {
+          if (cached && now - cached.timestamp < CACHE_TTL) {
             metrics = cached.data;
             console.info("[metrics] Serving from cache:", { timeRange, category });
           } else {
             // Generate fresh metrics data
             metrics = generateEnhancedMetrics(timeRange, category);
-            
+
             // Cache the results
             metricsCache.set(cacheKey, { data: metrics, timestamp: now });
-            console.info("[metrics] Generated fresh data:", { timeRange, category, count: metrics.length });
+            console.info("[metrics] Generated fresh data:", {
+              timeRange,
+              category,
+              count: metrics.length,
+            });
           }
 
           // Add performance simulation delay
-          await new Promise(resolve => setTimeout(resolve, Math.random() * 100 + 50));
+          await new Promise((resolve) => setTimeout(resolve, Math.random() * 100 + 50));
 
           // Return CSV format if requested
           if (format === "csv") {
             const csvData = convertToCSV(metrics);
             return new Response(csvData, {
               status: 200,
-              headers: { 
+              headers: {
                 "Content-Type": "text/csv",
-                "Content-Disposition": `attachment; filename="sparkdigital-metrics-${timeRange}-${category}.csv"`
+                "Content-Disposition": `attachment; filename="sparkdigital-metrics-${timeRange}-${category}.csv"`,
               },
             });
           }
@@ -275,30 +298,29 @@ export const Route = createFileRoute("/api/metrics")({
               category,
               count: metrics.length,
               lastUpdated: new Date().toISOString(),
-              cacheHit: cached && (now - cached.timestamp) < CACHE_TTL,
+              cacheHit: cached && now - cached.timestamp < CACHE_TTL,
               nextUpdate: new Date(now + CACHE_TTL).toISOString(),
             },
           };
 
           return new Response(JSON.stringify(response), {
             status: 200,
-            headers: { 
+            headers: {
               "Content-Type": "application/json",
               "Cache-Control": "public, max-age=300", // 5 minutes browser cache
             },
           });
-
         } catch (error) {
           console.error("[metrics] Unexpected error:", error);
           return new Response(
-            JSON.stringify({ 
-              error: "Internal server error", 
-              message: "Failed to fetch metrics data" 
+            JSON.stringify({
+              error: "Internal server error",
+              message: "Failed to fetch metrics data",
             }),
-            { 
+            {
               status: 500,
-              headers: { "Content-Type": "application/json" }
-            }
+              headers: { "Content-Type": "application/json" },
+            },
           );
         }
       },

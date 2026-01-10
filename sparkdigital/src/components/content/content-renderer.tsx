@@ -3,24 +3,19 @@ import { cn } from "~/lib/utils";
 export interface ContentRendererProps {
   html: string;
   className?: string;
-  contentType?: 'blog' | 'case-study' | 'service' | 'default';
+  contentType?: "blog" | "case-study" | "service" | "default";
 }
 
-export function ContentRenderer({ 
-  html, 
-  className, 
-  contentType = 'default' 
+export function ContentRenderer({
+  html,
+  className,
+  contentType = "default",
 }: ContentRendererProps) {
   const contentClasses = cn(
     "prose",
-    contentType !== 'default' && `prose-${contentType}`,
-    className
+    contentType !== "default" && `prose-${contentType}`,
+    className,
   );
 
-  return (
-    <div 
-      className={contentClasses}
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
-  );
+  return <div className={contentClasses} dangerouslySetInnerHTML={{ __html: html }} />;
 }

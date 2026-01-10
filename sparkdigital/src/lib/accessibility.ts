@@ -3,12 +3,12 @@
  * Provides functions for ARIA attributes, keyboard navigation, and accessibility compliance
  */
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from "react";
 
 /**
  * Generate unique IDs for form elements and ARIA relationships
  */
-export function generateId(prefix: string = 'spark'): string {
+export function generateId(prefix: string = "spark"): string {
   return `${prefix}-${Math.random().toString(36).substr(2, 9)}`;
 }
 
@@ -23,14 +23,14 @@ export function useFocusTrap(isActive: boolean = true) {
 
     const container = containerRef.current;
     const focusableElements = container.querySelectorAll(
-      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
     );
-    
+
     const firstElement = focusableElements[0] as HTMLElement;
     const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
 
     const handleTabKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Tab') return;
+      if (e.key !== "Tab") return;
 
       if (e.shiftKey) {
         if (document.activeElement === firstElement) {
@@ -45,11 +45,11 @@ export function useFocusTrap(isActive: boolean = true) {
       }
     };
 
-    container.addEventListener('keydown', handleTabKey);
+    container.addEventListener("keydown", handleTabKey);
     firstElement?.focus();
 
     return () => {
-      container.removeEventListener('keydown', handleTabKey);
+      container.removeEventListener("keydown", handleTabKey);
     };
   }, [isActive]);
 
@@ -62,29 +62,29 @@ export function useFocusTrap(isActive: boolean = true) {
 export function useKeyboardNavigation(
   items: HTMLElement[],
   isActive: boolean = true,
-  orientation: 'horizontal' | 'vertical' = 'vertical'
+  orientation: "horizontal" | "vertical" = "vertical",
 ) {
   useEffect(() => {
     if (!isActive || items.length === 0) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      const currentIndex = items.findIndex(item => item === document.activeElement);
+      const currentIndex = items.findIndex((item) => item === document.activeElement);
       if (currentIndex === -1) return;
 
       let nextIndex = currentIndex;
-      const isVertical = orientation === 'vertical';
-      
+      const isVertical = orientation === "vertical";
+
       switch (e.key) {
-        case isVertical ? 'ArrowDown' : 'ArrowRight':
+        case isVertical ? "ArrowDown" : "ArrowRight":
           nextIndex = (currentIndex + 1) % items.length;
           break;
-        case isVertical ? 'ArrowUp' : 'ArrowLeft':
+        case isVertical ? "ArrowUp" : "ArrowLeft":
           nextIndex = currentIndex === 0 ? items.length - 1 : currentIndex - 1;
           break;
-        case 'Home':
+        case "Home":
           nextIndex = 0;
           break;
-        case 'End':
+        case "End":
           nextIndex = items.length - 1;
           break;
         default:
@@ -95,13 +95,13 @@ export function useKeyboardNavigation(
       items[nextIndex]?.focus();
     };
 
-    items.forEach(item => {
-      item.addEventListener('keydown', handleKeyDown);
+    items.forEach((item) => {
+      item.addEventListener("keydown", handleKeyDown);
     });
 
     return () => {
-      items.forEach(item => {
-        item.removeEventListener('keydown', handleKeyDown);
+      items.forEach((item) => {
+        item.removeEventListener("keydown", handleKeyDown);
       });
     };
   }, [items, isActive, orientation]);
@@ -113,26 +113,26 @@ export function useKeyboardNavigation(
 export function useAnnouncer() {
   const announcerRef = useRef<HTMLDivElement>(null);
 
-  const announce = (message: string, priority: 'polite' | 'assertive' = 'polite') => {
+  const announce = (message: string, priority: "polite" | "assertive" = "polite") => {
     if (!announcerRef.current) return;
-    
-    announcerRef.current.setAttribute('aria-live', priority);
+
+    announcerRef.current.setAttribute("aria-live", priority);
     announcerRef.current.textContent = message;
-    
+
     // Clear after announcement
     setTimeout(() => {
       if (announcerRef.current) {
-        announcerRef.current.textContent = '';
+        announcerRef.current.textContent = "";
       }
     }, 1000);
   };
 
   const AnnouncerComponent = () => {
-    return React.createElement('div', {
+    return React.createElement("div", {
       ref: announcerRef,
-      'aria-live': 'polite',
-      'aria-atomic': 'true',
-      className: 'sr-only'
+      "aria-live": "polite",
+      "aria-atomic": "true",
+      className: "sr-only",
     });
   };
 
@@ -145,12 +145,12 @@ export function useAnnouncer() {
 export function validateColorContrast(
   foreground: string,
   background: string,
-  isLargeText: boolean = false
+  isLargeText: boolean = false,
 ): boolean {
   // This is a simplified implementation
   // In a real application, you'd use a proper color contrast calculation library
   const requiredRatio = isLargeText ? 3 : 4.5;
-  
+
   // For now, return true as we're using CSS custom properties
   // that are designed to meet WCAG standards
   return true;
@@ -162,40 +162,45 @@ export function validateColorContrast(
 export function getFormAriaAttributes(
   fieldId: string,
   error?: string,
-  description?: string
+  description?: string,
 ) {
   const attributes: Record<string, string> = {};
-  
+
   if (error) {
-    attributes['aria-invalid'] = 'true';
-    attributes['aria-describedby'] = `${fieldId}-error`;
+    attributes["aria-invalid"] = "true";
+    attributes["aria-describedby"] = `${fieldId}-error`;
   }
-  
+
   if (description) {
-    const describedBy = attributes['aria-describedby'] || '';
-    attributes['aria-describedby'] = describedBy 
+    const describedBy = attributes["aria-describedby"] || "";
+    attributes["aria-describedby"] = describedBy
       ? `${describedBy} ${fieldId}-description`
       : `${fieldId}-description`;
   }
-  
+
   return attributes;
 }
 
 /**
  * Skip link component for keyboard navigation
  */
-export function SkipLink({ href = '#main-content', children = 'Skip to main content' }) {
-  return React.createElement('a', {
-    href,
-    className: 'sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md focus:shadow-lg'
-  }, children);
+export function SkipLink({ href = "#main-content", children = "Skip to main content" }) {
+  return React.createElement(
+    "a",
+    {
+      href,
+      className:
+        "sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md focus:shadow-lg",
+    },
+    children,
+  );
 }
 
 /**
  * Screen reader only text component
  */
 export function ScreenReaderOnly({ children }: { children: React.ReactNode }) {
-  return React.createElement('span', { className: 'sr-only' }, children);
+  return React.createElement("span", { className: "sr-only" }, children);
 }
 
 /**
@@ -211,13 +216,13 @@ export const focusUtils = {
       element.focus();
       return true;
     }
-    
+
     if (fallbackSelector) {
       const fallback = document.querySelector(fallbackSelector) as HTMLElement;
       fallback?.focus();
       return !!fallback;
     }
-    
+
     return false;
   },
 
@@ -226,7 +231,7 @@ export const focusUtils = {
    */
   focusFirst: (container: HTMLElement) => {
     const focusable = container.querySelector(
-      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
     ) as HTMLElement;
     focusable?.focus();
     return !!focusable;
@@ -239,5 +244,5 @@ export const focusUtils = {
     if (previousElement && document.contains(previousElement)) {
       previousElement.focus();
     }
-  }
+  },
 };

@@ -1,21 +1,21 @@
-import { defineConfig } from 'vitest/config'
-import { resolve } from 'path'
+import { resolve } from "path";
+import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
-    environment: 'jsdom',
-    setupFiles: ['./src/test/setup.ts'],
+    environment: "jsdom",
+    setupFiles: ["./src/test/setup.ts"],
     globals: true,
     coverage: {
-      provider: 'v8',
-      reporter: ['text', 'json', 'html'],
+      provider: "v8",
+      reporter: ["text", "json", "html"],
       exclude: [
-        'node_modules/',
-        'src/test/',
-        '**/*.d.ts',
-        '**/*.config.*',
-        '**/routeTree.gen.ts',
-        'src/routes/api/',
+        "node_modules/",
+        "src/test/",
+        "**/*.d.ts",
+        "**/*.config.*",
+        "**/routeTree.gen.ts",
+        "src/routes/api/",
       ],
       thresholds: {
         global: {
@@ -30,14 +30,14 @@ export default defineConfig({
     testTimeout: 30000, // Increased timeout for property tests
     hookTimeout: 10000,
     // Visual regression testing setup
-    reporters: ['default', 'json'],
+    reporters: ["default", "json"],
     outputFile: {
-      json: './test-results.json',
+      json: "./test-results.json",
     },
   },
   resolve: {
     alias: {
-      '~': resolve(__dirname, './src'),
+      "~": resolve(__dirname, "./src"),
     },
   },
-})
+});

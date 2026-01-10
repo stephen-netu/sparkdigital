@@ -25,7 +25,9 @@ function LoginForm() {
         {
           onError: ({ error }: { error: unknown }) => {
             const message =
-              error instanceof Error ? error.message : "An error occurred while signing in.";
+              error instanceof Error
+                ? error.message
+                : "An error occurred while signing in.";
             toast.error(message);
           },
           // better-auth seems to trigger a hard navigation on login,

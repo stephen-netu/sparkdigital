@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Users, Workflow, Zap } from "lucide-react";
 import { MainLayout } from "~/components/layout/main-layout";
 import { Button } from "~/components/ui/button";
-import { buildSeo } from "~/lib/seo";
 import { siteConfig } from "~/config/site";
+import { buildSeo } from "~/lib/seo";
 
 const team = [
   {
@@ -39,60 +39,85 @@ function AboutPage() {
     <MainLayout>
       <div className="mx-auto flex max-w-6xl flex-col gap-14">
         <header className="space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-primary">
+          <p className="text-primary text-xs font-semibold tracking-[0.1em] uppercase">
             About
           </p>
-          <h1 className="text-4xl font-semibold leading-tight">We build systems, not campaigns.</h1>
-          <p className="text-lg text-muted-foreground max-w-3xl">
-            SparkDigital is an AI-driven digital marketing agency that embeds with your team to deliver
-            predictable, measurable growth. We combine technical rigor with clear narratives leadership can act on.
+          <h1 className="text-4xl leading-tight font-semibold">
+            We build systems, not campaigns.
+          </h1>
+          <p className="text-muted-foreground max-w-3xl text-lg">
+            SparkDigital is an AI-driven digital marketing agency that embeds with your
+            team to deliver predictable, measurable growth. We combine technical rigor
+            with clear narratives leadership can act on.
           </p>
         </header>
 
         <section className="grid gap-4 md:grid-cols-3">
           {[
-            { icon: Workflow, title: "Accountable experiments", copy: "Every test has a hypothesis, guardrails, and a decision path." },
-            { icon: Zap, title: "Velocity with control", copy: "Ship weekly without sacrificing data quality or brand consistency." },
-            { icon: Users, title: "Embedded partnership", copy: "We upskill your operators while delivering results you can defend." },
+            {
+              icon: Workflow,
+              title: "Accountable experiments",
+              copy: "Every test has a hypothesis, guardrails, and a decision path.",
+            },
+            {
+              icon: Zap,
+              title: "Velocity with control",
+              copy: "Ship weekly without sacrificing data quality or brand consistency.",
+            },
+            {
+              icon: Users,
+              title: "Embedded partnership",
+              copy: "We upskill your operators while delivering results you can defend.",
+            },
           ].map((item) => (
-            <div key={item.title} className="rounded-2xl border border-border/60 bg-card/70 p-5 shadow-sm">
-              <item.icon className="h-5 w-5 text-primary" />
+            <div
+              key={item.title}
+              className="border-border/60 bg-card/70 rounded-2xl border p-5 shadow-sm"
+            >
+              <item.icon className="text-primary h-5 w-5" />
               <p className="mt-3 text-lg font-semibold">{item.title}</p>
-              <p className="text-sm text-muted-foreground">{item.copy}</p>
+              <p className="text-muted-foreground text-sm">{item.copy}</p>
             </div>
           ))}
         </section>
 
         <section className="space-y-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-primary">Team</p>
-            <h2 className="text-2xl font-semibold">Operators who have shipped at scale</h2>
+            <p className="text-primary text-xs font-semibold tracking-[0.1em] uppercase">
+              Team
+            </p>
+            <h2 className="text-2xl font-semibold">
+              Operators who have shipped at scale
+            </h2>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {team.map((member) => (
               <div
                 key={member.name}
-                className="rounded-2xl border border-border/60 bg-card/70 p-5 shadow-sm"
+                className="border-border/60 bg-card/70 rounded-2xl border p-5 shadow-sm"
               >
-                <div className="h-12 w-12 rounded-full bg-gradient-to-br from-primary/80 to-primary/50" />
+                <div className="from-primary/80 to-primary/50 h-12 w-12 rounded-full bg-gradient-to-br" />
                 <p className="mt-3 text-lg font-semibold">{member.name}</p>
-                <p className="text-sm font-medium text-primary">{member.role}</p>
-                <p className="mt-2 text-sm text-muted-foreground">{member.bio}</p>
+                <p className="text-primary text-sm font-medium">{member.role}</p>
+                <p className="text-muted-foreground mt-2 text-sm">{member.bio}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <section className="rounded-3xl border border-primary/30 bg-gradient-to-r from-primary/10 via-primary/5 to-accent/10 p-8 shadow-sm">
+        <section className="border-primary/30 from-primary/10 via-primary/5 to-accent/10 rounded-3xl border bg-gradient-to-r p-8 shadow-sm">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h3 className="text-xl font-semibold">Let’s map your next 90 days.</h3>
-              <p className="text-sm text-muted-foreground">
-                We’ll baseline your marketing system, prioritize fixes, and outline experiments that matter.
+              <p className="text-muted-foreground text-sm">
+                We’ll baseline your marketing system, prioritize fixes, and outline
+                experiments that matter.
               </p>
             </div>
             <Button asChild>
-              <a href={`mailto:${siteConfig.contactEmail}`}>Email {siteConfig.contactEmail}</a>
+              <a href={`mailto:${siteConfig.contactEmail}`}>
+                Email {siteConfig.contactEmail}
+              </a>
             </Button>
           </div>
         </section>

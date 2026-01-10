@@ -8,7 +8,10 @@ const contactSchema = z.object({
     .string()
     .min(2, "Name must be at least 2 characters")
     .max(100, "Name must be less than 100 characters")
-    .regex(/^[a-zA-Z\s'-]+$/, "Name can only contain letters, spaces, hyphens, and apostrophes"),
+    .regex(
+      /^[a-zA-Z\s'-]+$/,
+      "Name can only contain letters, spaces, hyphens, and apostrophes",
+    ),
   email: z
     .string()
     .email("Please enter a valid email address")
@@ -36,7 +39,7 @@ function checkRateLimit(ip: string): { allowed: boolean; resetTime?: number } {
   const maxRequests = 5; // Max 5 requests per 15 minutes
 
   const record = rateLimitStore.get(ip);
-  
+
   if (!record || now > record.resetTime) {
     rateLimitStore.set(ip, { count: 1, resetTime: now + windowMs });
     return { allowed: true };
@@ -51,7 +54,9 @@ function checkRateLimit(ip: string): { allowed: boolean; resetTime?: number } {
 }
 
 // Email notification function (mock implementation)
-async function sendEmailNotification(data: z.infer<typeof contactSchema>): Promise<boolean> {
+async function sendEmailNotification(
+  data: z.infer<typeof contactSchema>,
+): Promise<boolean> {
   try {
     // In production, integrate with email service like SendGrid, AWS SES, etc.
     console.info("[contact] Email notification would be sent:", {
@@ -68,8 +73,8 @@ async function sendEmailNotification(data: z.infer<typeof contactSchema>): Promi
     });
 
     // Simulate email sending delay
-    await new Promise(resolve => setTimeout(resolve, 100));
-    
+    await new Promise((resolve) => setTimeout(resolve, 100));
+
     // Mock success (in production, handle actual email service response)
     return true;
   } catch (error) {
@@ -87,7 +92,7 @@ async function sendAutoResponder(email: string, name: string): Promise<boolean> 
       body: `Hi ${name},\n\nThank you for reaching out to SparkDigital. We've received your message and will get back to you within 24 hours.\n\nBest regards,\nThe SparkDigital Team`,
     });
 
-    await new Promise(resolve => setTimeout(resolve, 50));
+    await new Promise((resolve) => setTimeout(resolve, 50));
     return true;
   } catch (error) {
     console.error("[contact] Auto-responder failed:", error);
@@ -101,46 +106,47 @@ export const Route = createFileRoute("/api/contact")({
       POST: async ({ request }) => {
         try {
           // Get client IP for rate limiting
-          const clientIP = request.headers.get("x-forwarded-for") || 
-                          request.headers.get("x-real-ip") || 
-                          "unknown";
+          const clientIP =
+            request.headers.get("x-forwarded-for") ||
+            request.headers.get("x-real-ip") ||
+            "unknown";
 
           // Check rate limiting
           const rateLimit = checkRateLimit(clientIP);
           if (!rateLimit.allowed) {
             return new Response(
-              JSON.stringify({ 
-                error: "Too many requests", 
+              JSON.stringify({
+                error: "Too many requests",
                 message: "Please wait before submitting another form",
-                resetTime: rateLimit.resetTime 
+                resetTime: rateLimit.resetTime,
               }),
-              { 
+              {
                 status: 429,
-                headers: { 
+                headers: {
                   "Content-Type": "application/json",
-                  "Retry-After": "900" // 15 minutes
-                }
-              }
+                  "Retry-After": "900", // 15 minutes
+                },
+              },
             );
           }
 
           // Parse and validate request body
           const json = await request.json().catch(() => ({}));
           const parsed = contactSchema.safeParse(json);
-          
+
           if (!parsed.success) {
             return new Response(
-              JSON.stringify({ 
-                error: "Validation failed", 
-                issues: parsed.error.issues.map(issue => ({
-                  field: issue.path.join('.'),
-                  message: issue.message
-                }))
+              JSON.stringify({
+                error: "Validation failed",
+                issues: parsed.error.issues.map((issue) => ({
+                  field: issue.path.join("."),
+                  message: issue.message,
+                })),
               }),
-              { 
+              {
                 status: 400,
-                headers: { "Content-Type": "application/json" }
-              }
+                headers: { "Content-Type": "application/json" },
+              },
             );
           }
 
@@ -152,10 +158,10 @@ export const Route = createFileRoute("/api/contact")({
             // Return success to avoid revealing spam detection
             return new Response(
               JSON.stringify({ success: true, message: "Thank you for your message!" }),
-              { 
+              {
                 status: 200,
-                headers: { "Content-Type": "application/json" }
-              }
+                headers: { "Content-Type": "application/json" },
+              },
             );
           }
 
@@ -164,14 +170,14 @@ export const Route = createFileRoute("/api/contact")({
           if (!emailSent) {
             console.error("[contact] Failed to send email notification");
             return new Response(
-              JSON.stringify({ 
-                error: "Internal server error", 
-                message: "Failed to process your request. Please try again later." 
+              JSON.stringify({
+                error: "Internal server error",
+                message: "Failed to process your request. Please try again later.",
               }),
-              { 
+              {
                 status: 500,
-                headers: { "Content-Type": "application/json" }
-              }
+                headers: { "Content-Type": "application/json" },
+              },
             );
           }
 
@@ -188,31 +194,31 @@ export const Route = createFileRoute("/api/contact")({
             company: data.company,
             newsletter: data.newsletter,
             timestamp: new Date().toISOString(),
-            ip: clientIP
+            ip: clientIP,
           });
 
           return new Response(
-            JSON.stringify({ 
-              success: true, 
-              message: "Thank you for your message! We'll get back to you within 24 hours." 
+            JSON.stringify({
+              success: true,
+              message:
+                "Thank you for your message! We'll get back to you within 24 hours.",
             }),
-            { 
+            {
               status: 200,
-              headers: { "Content-Type": "application/json" }
-            }
+              headers: { "Content-Type": "application/json" },
+            },
           );
-
         } catch (error) {
           console.error("[contact] Unexpected error:", error);
           return new Response(
-            JSON.stringify({ 
-              error: "Internal server error", 
-              message: "An unexpected error occurred. Please try again later." 
+            JSON.stringify({
+              error: "Internal server error",
+              message: "An unexpected error occurred. Please try again later.",
             }),
-            { 
+            {
               status: 500,
-              headers: { "Content-Type": "application/json" }
-            }
+              headers: { "Content-Type": "application/json" },
+            },
           );
         }
       },

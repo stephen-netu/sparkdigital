@@ -24,7 +24,7 @@ This is an example of our **advanced content styling system** that supports rich
 Our content styling system includes:
 
 - **Responsive typography** with proper heading hierarchy
-- *Rich media support* for images, videos, and charts
+- _Rich media support_ for images, videos, and charts
 - `Inline code` and code blocks
 - Tables, lists, and blockquotes
 - Content type-specific styling
@@ -33,9 +33,9 @@ Our content styling system includes:
 
 ```typescript
 const contentRenderer = new ContentRenderer({
-  contentType: 'blog',
-  maxWidth: 'lg',
-  spacing: 'normal'
+  contentType: "blog",
+  maxWidth: "lg",
+  spacing: "normal",
 });
 ```
 
@@ -46,22 +46,24 @@ const contentRenderer = new ContentRenderer({
 ### List Examples
 
 **Unordered List:**
+
 - First item with proper spacing
 - Second item with consistent formatting
 - Third item demonstrating list styling
 
 **Ordered List:**
+
 1. Numbered item one
 2. Numbered item two
 3. Numbered item three
 
 ### Table Example
 
-| Feature | Description | Status |
-|---------|-------------|--------|
-| Typography | Responsive text scaling | ✅ Complete |
-| Media | Images, videos, charts | ✅ Complete |
-| Accessibility | WCAG 2.1 AA compliant | ✅ Complete |
+| Feature       | Description             | Status      |
+| ------------- | ----------------------- | ----------- |
+| Typography    | Responsive text scaling | ✅ Complete |
+| Media         | Images, videos, charts  | ✅ Complete |
+| Accessibility | WCAG 2.1 AA compliant   | ✅ Complete |
 
 ---
 
