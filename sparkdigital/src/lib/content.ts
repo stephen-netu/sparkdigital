@@ -31,6 +31,115 @@ export type Post = PostMeta & {
   wordCount?: number;
 };
 
+// Common SEO keywords for marketing content
+const COMMON_KEYWORDS = [
+  "digital marketing", "AI marketing", "data analytics", "performance optimization",
+  "content strategy", "conversion optimization", "marketing automation", "ROI",
+  "customer acquisition", "brand strategy", "social media marketing", "SEO",
+  "paid advertising", "email marketing", "marketing attribution", "creative testing"
+];
+
+function extractKeywordsFromContent(content: string, existingKeywords: string[] = []): string[] {
+  // Extract words from content (remove markdown, HTML, and common words)
+  const cleanContent = content
+    .toLowerCase()
+    .replace(/[#*`_~]/g, '') // Remove markdown symbols
+    .replace(/<[^>]*>/g, '') // Remove HTML tags
+    .replace(/\b(the|and|or|but|in|on|at|to|for|of|with|by|is|are|was|were|be|been|have|has|had|do|does|did|will|would|could|should|may|might|must|can|this|that|these|those|a|an|as|if|then|else|when|where|why|how|what|which|who|whom|whose|all|any|both|each|few|more|most|other|some|such|no|nor|not|only|own|same|so|than|too|very|just)\b/g, '') // Remove common words
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  // Extract phrases (2-3 word combinations) and single words
+  const words = cleanContent.split(' ').filter(word => word.length > 3);
+  const phrases = [];
+  
+  // Extract 2-word phrases
+  for (let i = 0; i < words.length - 1; i++) {
+    phrases.push(`${words[i]} ${words[i + 1]}`);
+  }
+  
+  // Extract 3-word phrases
+  for (let i = 0; i < words.length - 2; i++) {
+    phrases.push(`${words[i]} ${words[i + 1]} ${words[i + 2]}`);
+  }
+
+  // Count frequency
+  const allTerms = [...words, ...phrases];
+  const frequency: Record<string, number> = {};
+  
+  allTerms.forEach(term => {
+    frequency[term] = (frequency[term] || 0) + 1;
+  });
+
+  // Sort by frequency and filter for meaningful terms
+  const sortedTerms = Object.entries(frequency)
+    .filter(([term, count]) => count >= 2 && term.length <= 50) // Appear at least twice, reasonable length
+    .sort(([, a], [, b]) => b - a)
+    .map(([term]) => term);
+
+  // Combine with existing keywords and common marketing keywords
+  const combinedKeywords = [
+    ...existingKeywords,
+    ...sortedTerms.slice(0, 5), // Top 5 extracted keywords
+    ...COMMON_KEYWORDS.filter(keyword => 
+      cleanContent.includes(keyword.toLowerCase()) && 
+      !existingKeywords.includes(keyword)
+    ).slice(0, 3) // Top 3 relevant common keywords
+  ];
+
+  // Remove duplicates and limit to 10 keywords
+  return Array.from(new Set(combinedKeywords)).slice(0, 10);
+}
+
+function extractDescriptionFromContent(content: string, existingDescription?: string): string {
+  if (existingDescription && existingDescription.length >= 120) {
+    return existingDescription;
+  }
+
+  // Clean content: remove markdown, HTML, and extract meaningful text
+  const cleanContent = content
+    .replace(/^#+\s+/gm, '') // Remove headers
+    .replace(/!\[.*?\]\(.*?\)/g, '') // Remove images
+    .replace(/\[.*?\]\(.*?\)/g, '') // Remove links
+    .replace(/```[\s\S]*?```/g, '') // Remove code blocks
+    .replace(/`[^`]*`/g, '') // Remove inline code
+    .replace(/^\s*[-*+]\s+/gm, '') // Remove list markers
+    .replace(/^\s*\d+\.\s+/gm, '') // Remove numbered list markers
+    .replace(/^\s*>\s+/gm, '') // Remove blockquote markers
+    .replace(/<[^>]*>/g, '') // Remove HTML tags
+    .replace(/\n{3,}/g, '\n\n') // Normalize multiple newlines
+    .trim();
+
+  // Try to find a good paragraph
+  const paragraphs = cleanContent.split('\n\n').filter(p => p.length > 50);
+  
+  if (paragraphs.length > 0) {
+    // Use the first meaningful paragraph
+    let description = paragraphs[0];
+    
+    // If it's too long, truncate it
+    if (description.length > 160) {
+      description = description.substring(0, 157) + "...";
+    }
+    
+    return description;
+  }
+
+  // Fallback: use the first few sentences
+  const sentences = cleanContent.split('.').filter(s => s.trim().length > 20);
+  if (sentences.length > 0) {
+    let description = sentences[0].trim();
+    if (description.length > 160) {
+      description = description.substring(0, 157) + "...";
+    }
+    return description + '.';
+  }
+
+  // Final fallback: first 160 characters
+  const fallback = cleanContent.substring(0, 160);
+  return fallback.length === 160 ? fallback + "..." : fallback;
+}
+
 const contentDir = path.join(process.cwd(), "src", "content", "posts");
 
 // Basic markdown parser - plugins will be loaded dynamically when needed
@@ -79,10 +188,14 @@ function readPostFile(filePath: string) {
   const wordCount = parsed.content.split(/\s+/).length;
   const readingTimeMinutes = Math.ceil(wordCount / 200);
 
+  // Extract SEO metadata from content if not explicitly provided
+  const extractedDescription = extractDescriptionFromContent(parsed.content, parsed.data.description);
+  const extractedKeywords = extractKeywordsFromContent(parsed.content, parsed.data.tags || []);
+
   const meta: PostMeta = {
     slug,
     title: parsed.data.title ?? slug,
-    description: parsed.data.description ?? "",
+    description: extractedDescription,
     date: parsed.data.date ?? "",
     category: parsed.data.category,
     tags: Array.isArray(parsed.data.tags)
@@ -98,15 +211,13 @@ function readPostFile(filePath: string) {
           avatar: parsed.data.author.avatar,
         }
       : undefined,
-    seo: parsed.data.seo
-      ? {
-          title: parsed.data.seo.title,
-          description: parsed.data.seo.description,
-          keywords: Array.isArray(parsed.data.seo.keywords)
-            ? parsed.data.seo.keywords
-            : [],
-        }
-      : undefined,
+    seo: {
+      title: parsed.data.seo?.title,
+      description: parsed.data.seo?.description || extractedDescription,
+      keywords: Array.isArray(parsed.data.seo?.keywords)
+        ? parsed.data.seo.keywords
+        : extractedKeywords,
+    },
   };
 
   return { meta, content: parsed.content, wordCount };

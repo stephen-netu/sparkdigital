@@ -2,24 +2,18 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import DOMPurify from "isomorphic-dompurify";
 import { MainLayout } from "~/components/layout/main-layout";
 import { getPostBySlug } from "~/lib/content";
-import { buildSeo } from "~/lib/seo";
+import { buildSeoFromPost } from "~/lib/seo";
 
 export const Route = createFileRoute("/blog/$slug")({
-  loader: ({ params }) => {
-    const post = getPostBySlug(params.slug);
+  loader: async ({ params }) => {
+    const post = await getPostBySlug(params.slug);
     if (!post) {
       throw notFound();
     }
     return { post };
   },
   head: ({ loaderData }) =>
-    buildSeo({
-      title: loaderData?.post.title ?? "Insight",
-      description: loaderData?.post.description ?? "",
-      path: `/blog/${loaderData?.post.slug}`,
-      image: loaderData?.post.hero,
-      type: "article",
-    }),
+    buildSeoFromPost(loaderData!.post, `/blog/${loaderData!.post.slug}`),
   component: PostPage,
 });
 
