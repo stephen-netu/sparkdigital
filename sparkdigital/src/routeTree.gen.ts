@@ -20,9 +20,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as SitemapXmlRouteImport } from './routes/sitemap.xml'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as ApiProjectsRouteImport } from './routes/api/projects'
 import { Route as ApiNewsletterRouteImport } from './routes/api/newsletter'
 import { Route as ApiMetricsRouteImport } from './routes/api/metrics'
 import { Route as ApiContactRouteImport } from './routes/api/contact'
+import { Route as ApiBlogRouteImport } from './routes/api/blog'
 import { Route as authPagesSignupRouteImport } from './routes/(auth-pages)/signup'
 import { Route as authPagesLoginRouteImport } from './routes/(auth-pages)/login'
 import { Route as authenticatedDashboardRouteRouteImport } from './routes/(authenticated)/dashboard/route'
@@ -82,6 +84,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiProjectsRoute = ApiProjectsRouteImport.update({
+  id: '/api/projects',
+  path: '/api/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiNewsletterRoute = ApiNewsletterRouteImport.update({
   id: '/api/newsletter',
   path: '/api/newsletter',
@@ -95,6 +102,11 @@ const ApiMetricsRoute = ApiMetricsRouteImport.update({
 const ApiContactRoute = ApiContactRouteImport.update({
   id: '/api/contact',
   path: '/api/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiBlogRoute = ApiBlogRouteImport.update({
+  id: '/api/blog',
+  path: '/api/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const authPagesSignupRoute = authPagesSignupRouteImport.update({
@@ -135,9 +147,11 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof authenticatedDashboardRouteRouteWithChildren
   '/login': typeof authPagesLoginRoute
   '/signup': typeof authPagesSignupRoute
+  '/api/blog': typeof ApiBlogRoute
   '/api/contact': typeof ApiContactRoute
   '/api/metrics': typeof ApiMetricsRoute
   '/api/newsletter': typeof ApiNewsletterRoute
+  '/api/projects': typeof ApiProjectsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/sitemap/xml': typeof SitemapXmlRoute
   '/blog': typeof BlogIndexRoute
@@ -153,9 +167,11 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/login': typeof authPagesLoginRoute
   '/signup': typeof authPagesSignupRoute
+  '/api/blog': typeof ApiBlogRoute
   '/api/contact': typeof ApiContactRoute
   '/api/metrics': typeof ApiMetricsRoute
   '/api/newsletter': typeof ApiNewsletterRoute
+  '/api/projects': typeof ApiProjectsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/sitemap/xml': typeof SitemapXmlRoute
   '/blog': typeof BlogIndexRoute
@@ -175,9 +191,11 @@ export interface FileRoutesById {
   '/(authenticated)/dashboard': typeof authenticatedDashboardRouteRouteWithChildren
   '/(auth-pages)/login': typeof authPagesLoginRoute
   '/(auth-pages)/signup': typeof authPagesSignupRoute
+  '/api/blog': typeof ApiBlogRoute
   '/api/contact': typeof ApiContactRoute
   '/api/metrics': typeof ApiMetricsRoute
   '/api/newsletter': typeof ApiNewsletterRoute
+  '/api/projects': typeof ApiProjectsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/sitemap/xml': typeof SitemapXmlRoute
   '/blog/': typeof BlogIndexRoute
@@ -196,9 +214,11 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/login'
     | '/signup'
+    | '/api/blog'
     | '/api/contact'
     | '/api/metrics'
     | '/api/newsletter'
+    | '/api/projects'
     | '/blog/$slug'
     | '/sitemap/xml'
     | '/blog'
@@ -214,9 +234,11 @@ export interface FileRouteTypes {
     | '/services'
     | '/login'
     | '/signup'
+    | '/api/blog'
     | '/api/contact'
     | '/api/metrics'
     | '/api/newsletter'
+    | '/api/projects'
     | '/blog/$slug'
     | '/sitemap/xml'
     | '/blog'
@@ -235,9 +257,11 @@ export interface FileRouteTypes {
     | '/(authenticated)/dashboard'
     | '/(auth-pages)/login'
     | '/(auth-pages)/signup'
+    | '/api/blog'
     | '/api/contact'
     | '/api/metrics'
     | '/api/newsletter'
+    | '/api/projects'
     | '/blog/$slug'
     | '/sitemap/xml'
     | '/blog/'
@@ -254,9 +278,11 @@ export interface RootRouteChildren {
   HealthRoute: typeof HealthRoute
   PrivacyRoute: typeof PrivacyRoute
   ServicesRoute: typeof ServicesRoute
+  ApiBlogRoute: typeof ApiBlogRoute
   ApiContactRoute: typeof ApiContactRoute
   ApiMetricsRoute: typeof ApiMetricsRoute
   ApiNewsletterRoute: typeof ApiNewsletterRoute
+  ApiProjectsRoute: typeof ApiProjectsRoute
   BlogSlugRoute: typeof BlogSlugRoute
   SitemapXmlRoute: typeof SitemapXmlRoute
   BlogIndexRoute: typeof BlogIndexRoute
@@ -342,6 +368,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/projects': {
+      id: '/api/projects'
+      path: '/api/projects'
+      fullPath: '/api/projects'
+      preLoaderRoute: typeof ApiProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/newsletter': {
       id: '/api/newsletter'
       path: '/api/newsletter'
@@ -361,6 +394,13 @@ declare module '@tanstack/react-router' {
       path: '/api/contact'
       fullPath: '/api/contact'
       preLoaderRoute: typeof ApiContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/blog': {
+      id: '/api/blog'
+      path: '/api/blog'
+      fullPath: '/api/blog'
+      preLoaderRoute: typeof ApiBlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(auth-pages)/signup': {
@@ -450,9 +490,11 @@ const rootRouteChildren: RootRouteChildren = {
   HealthRoute: HealthRoute,
   PrivacyRoute: PrivacyRoute,
   ServicesRoute: ServicesRoute,
+  ApiBlogRoute: ApiBlogRoute,
   ApiContactRoute: ApiContactRoute,
   ApiMetricsRoute: ApiMetricsRoute,
   ApiNewsletterRoute: ApiNewsletterRoute,
+  ApiProjectsRoute: ApiProjectsRoute,
   BlogSlugRoute: BlogSlugRoute,
   SitemapXmlRoute: SitemapXmlRoute,
   BlogIndexRoute: BlogIndexRoute,

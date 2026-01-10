@@ -73,10 +73,21 @@ export const verification = pgTable(
   (table) => [index("verification_identifier_idx").on(table.identifier)],
 );
 
-export const userRelations = relations(user, ({ many }) => ({
-  sessions: many(session),
-  accounts: many(account),
-}));
+// Lazy import to avoid circular dependencies
+const getContentRelations = () => {
+  const { post, project } = require("./content.schema");
+  return { post, project };
+};
+
+export const userRelations = relations(user, ({ many }) => {
+  const { post, project } = getContentRelations();
+  return {
+    sessions: many(session),
+    accounts: many(account),
+    posts: many(post),
+    projects: many(project),
+  };
+});
 
 export const sessionRelations = relations(session, ({ one }) => ({
   user: one(user, {
