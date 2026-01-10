@@ -53,14 +53,14 @@ export const serviceCategories = [
     ],
   },
   {
-    title: "Measurement & Insight",
+    title: "AI-Powered Efficiency, Human-Led Strategy",
     description:
-      "Source-of-truth dashboards, anomaly detection, and causal analysis for decisive action.",
+      "Our team uses advanced automation to handle repetitive tasks and data analysis at scale, while applying strategic expertise to guide decisions and ensure authentic, quality engagement.",
     items: [
-      "Marketing data warehouse",
-      "Incrementality experiments",
-      "Anomaly and churn detection",
-      "Executive reporting system",
+      "Advanced automation systems",
+      "Data analysis at scale",
+      "Strategic expertise application",
+      "Authentic quality engagement",
     ],
   },
 ];
@@ -99,6 +99,56 @@ export const differentiators = [
   },
 ];
 
+export const aiTools = [
+  {
+    name: "Aomni",
+    category: "AI Avatars",
+    platforms: "Socials",
+    description: "AI-powered avatar creation for social media",
+  },
+  {
+    name: "Argil",
+    category: "AI Avatars",
+    platforms: "Socials",
+    description: "Advanced avatar generation and customization",
+  },
+  {
+    name: "Haiper",
+    category: "AI Video + Image",
+    platforms: "Socials",
+    description: "AI-driven video and image creation",
+  },
+  {
+    name: "Lindy.ai",
+    category: "AI Chatbot",
+    platforms: "Website",
+    description: "Knowledge Base Sales and Leads automation",
+  },
+  {
+    name: "HeyGen",
+    category: "AI Avatars",
+    platforms: "Socials",
+    description: "AI video generation with avatars",
+  },
+  {
+    name: "Luma Dream Machine",
+    category: "AI Video + Image",
+    platforms: "Socials",
+    description: "Advanced AI video creation platform",
+  },
+  {
+    name: "Krea.ai",
+    category: "AI Video + Image",
+    platforms: "Socials",
+    description: "Creative AI image and video generation",
+  },
+  {
+    name: "Kling",
+    category: "AI Video + Image",
+    platforms: "Socials",
+    description: "AI-powered visual content creation",
+  },
+];
 export const faqs = [
   {
     question: "How do you start engagements?",
